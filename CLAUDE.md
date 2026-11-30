@@ -19,10 +19,10 @@
 
 | 분류            | 기술                                                |
 | --------------- | --------------------------------------------------- |
-| 프레임워크      | Next.js 16.3.0 (App Router, Turbopack)              |
-| UI              | React 19.2.5, TypeScript 5.9.3                      |
-| 스타일링        | Tailwind CSS v4.2.2, CVA (class-variance-authority) |
-| 애니메이션      | Motion 12.38.0 (Framer Motion)                      |
+| 프레임워크      | Next.js 16.4.6 (App Router, Turbopack)              |
+| UI              | React 19.3.1, TypeScript 5.9.3                      |
+| 스타일링        | Tailwind CSS v4.3.5, CVA (class-variance-authority) |
+| 애니메이션      | Motion 12.43.0 (Framer Motion)                      |
 | UI 컴포넌트     | Radix UI, shadcn/ui                                 |
 | 콘텐츠          | MDX + gray-matter, remark-gfm, mermaid              |
 | 구문 하이라이팅 | rehype-pretty-code + shiki (듀얼 테마)              |
@@ -288,3 +288,13 @@ pnpm 설정은 `package.json`의 `pnpm` 필드가 아니라 **`pnpm-workspace.ya
 - 정적 빌드 호환성 유지 (GitHub Pages)
 - 반응형 디자인 필수
 - 접근성 (a11y) 고려
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

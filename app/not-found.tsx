@@ -1,6 +1,10 @@
 import { PageContainer } from "@/components/page-container";
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// 루트의 index/canonical 을 물려받지 않게 한다
+export const metadata: Metadata = { robots: { index: false }, alternates: { canonical: null } };
 
 export default function NotFound() {
   return (

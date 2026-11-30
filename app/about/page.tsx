@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
+
+export const metadata: Metadata = { title: "About", description: "언어로 세상을 표현하는 개발자" };
 
 const interests = ["풀스택 개발", "UX 최적화", "클린 아키텍처", "기술 리더십", "스마트 제조", "안드로이드 개발"];
 

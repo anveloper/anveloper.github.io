@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { getAllPosts } from "@/_posts";
 import { PostItems } from "@/app/posts/post-items";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
 import { Pagination } from "@/components/pagination";
+
+export const metadata: Metadata = { title: "Posts", description: "기술 블로그 포스트" };
 
 const PAGE_SIZE = 10;
 

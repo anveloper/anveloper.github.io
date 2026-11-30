@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "프로젝트 협업, 채용 문의, 기술적인 질문 등 편하게 연락주세요",
+};
 
 const contactLinks = [
   {
