@@ -1,3 +1,6 @@
-:HL["/_next/static/chunks/2_c0dhxm69_9k.css","style"]
+:HL["/_next/static/chunks/1zztdnha9y75j.css","style"]
 :HL["/fonts/PretendardVariable-subset.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4116,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"estimator-manager","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"_MSYh6LzQOGl_nqKucs7z"}
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"estimator-manager","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
+0:{"b":"BV0BN1yn5Ti4zj26u6Ey7","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
