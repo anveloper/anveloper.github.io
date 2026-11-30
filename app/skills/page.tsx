@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
 import { SkillBadge } from "@/components/skill-badge";
 import { skillCategories } from "@/lib/skill-data";
+
+export const metadata: Metadata = { title: "Skills", description: "기술 스택 및 역량" };
 
 const SkillsPage = () => {
   return (

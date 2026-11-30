@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { timeline } from "@/lib/timeline-data";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = { title: "Education & Experience", description: "학력 및 경력 사항" };
 
 const EducationPage = () => {
   return (
