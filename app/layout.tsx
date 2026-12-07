@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "안성진 | Full-Stack Developer",
     template: "%s | 안성진",
   },
-  description: "언어로 세상을 표현하는 개발자, 안성진입니다. Full-Stack Developer & UX Team Lead (Manager)",
+  description: "언어로 세상을 표현하는 개발자, 안성진입니다. Full-Stack Developer & Dev Team Lead (Manager)",
   metadataBase: new URL("https://anveloper.dev"),
   // "./" 는 페이지별 경로로 풀린다 (trailingSlash 반영) — 하위 페이지가 홈을 canonical 로 물려받지 않게
   alternates: { canonical: "./" },

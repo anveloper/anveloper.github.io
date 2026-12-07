@@ -9,9 +9,16 @@ export type TimelineItem = {
 /** 학력·경력 타임라인 단일 소스 — 홈(/)과 /education이 공유 */
 export const timeline: TimelineItem[] = [
   {
-    title: "UX개발팀 과장 / 기술연구원",
-    organization: "(주) TILS AI",
-    period: "2023.03 ~ 재직중",
+    title: "개발팀장 / 과장",
+    organization: "(주) 블루스톤커넥트",
+    period: "2026.10 ~ 재직중",
+    description: "굿즈베이커리 커머스 플랫폼 PM, 개발 리드\nCafe24 등 외부 플랫폼 연동, 레거시 이전 및 유지보수",
+    badges: ["팀 리딩", "풀스택 개발", "플랫폼 개발"],
+  },
+  {
+    title: "기술연구소 개발 과장 / 기술연구원",
+    organization: "(주) 틸스 (구 위피엔피)",
+    period: "2023.03 ~ 2026.09",
     description:
       "Next.js, Remix.js, Typescript 기반 플랫폼 PM, 개발 리드\nCafe24, Shopby, Shopify 플랫폼 사용자화, 유지보수",
     badges: ["팀 리딩", "풀스택 개발", "플랫폼 개발"],

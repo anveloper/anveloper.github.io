@@ -29,13 +29,19 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* 현재 직장 */}
+        {/* 경력 */}
         <section className="py-5 border-b border-border/60">
-          <h2 className="text-sm font-medium text-foreground mb-3">현재</h2>
-          <p className="text-muted-foreground">
-            <span className="text-primary-sky font-medium">(주) TILS AI</span> UX개발팀 과장 / 기술연구원 · 2023.03 ~
-            재직중
-          </p>
+          <h2 className="text-sm font-medium text-foreground mb-3">경력</h2>
+          <div className="space-y-2 text-muted-foreground">
+            <p>
+              <span className="text-primary-sky font-medium">주식회사 블루스톤커넥트</span> 개발팀장 / 과장 · 2026.10.01
+              ~ 현재
+            </p>
+            <p>
+              <span className="text-primary-sky font-medium">주식회사 틸스(구 위피엔피)</span> 기술연구소 개발 과장 /
+              기술연구원 · 2023.03.02 ~ 2026.09.30
+            </p>
+          </div>
         </section>
 
         {/* 관심 분야 */}

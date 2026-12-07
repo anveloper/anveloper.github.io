@@ -72,7 +72,7 @@ export const HomeView = ({ groupedProjects }: { groupedProjects: HomeProjectGrou
           <div className="flex flex-col gap-0.5 md:gap-1">
             <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">안성진</h1>
             <p className="text-xs md:text-sm font-semibold text-muted-foreground">
-              Full-Stack Developer, UX Team Lead / Manager
+              Full-Stack Developer, Dev Team Lead / Manager
             </p>
             <p className="text-[11px] md:text-xs text-muted-foreground/80 italic tracking-tight">
               언어로 세상을 표현하는 개발자
