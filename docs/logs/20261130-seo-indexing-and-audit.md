@@ -43,3 +43,8 @@
 ## docs
 
 - `CLAUDE.md` 기술 스택 버전 갱신 (Next 16.4.6, React 19.3.1, Tailwind 4.3.5, Motion 12.43.0)
+
+## feat (2026-12-07 추가)
+
+- 블루스톤커넥트 이직 경력 반영 — about 경력 섹션, `lib/timeline-data.ts`(홈·education 공유), 홈 소개·사이트 description 직함(`Dev Team Lead`)
+- 홈 프로젝트 그룹 라벨 `TILS AI` 는 틸스 시절 프로젝트 묶음이라 유지
