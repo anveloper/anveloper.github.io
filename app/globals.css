@@ -402,6 +402,21 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 한국어는 어절 단위로 줄바꿈 — 「인\n스턴스」처럼 낱말이 쪼개지지 않게 한다 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  time {
+    font-variant-numeric: tabular-nums;
   }
 }
 

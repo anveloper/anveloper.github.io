@@ -8,16 +8,16 @@ const links = [
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-border">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-muted-foreground">
+    <footer className="border-t border-border px-5 sm:px-8 md:px-12 lg:px-16">
+      <div className="max-w-4xl mx-auto py-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-2 text-sm text-muted-foreground">
         <span>© {new Date().getFullYear()} anveloper.dev</span>
-        <nav aria-label="푸터 링크" className="flex items-center gap-3">
+        <nav aria-label="푸터 링크" className="flex items-center gap-1 sm:-mr-2">
           {links.map((link, i) => (
-            <span key={link.label} className="flex items-center gap-3">
+            <span key={link.label} className="flex items-center gap-1">
               {i > 0 && <span aria-hidden>·</span>}
               <Link
                 href={link.href}
-                className="hover:text-foreground transition-colors"
+                className="inline-flex h-10 items-center px-2 rounded-md hover:text-foreground transition-colors"
                 {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
                 {link.label}
