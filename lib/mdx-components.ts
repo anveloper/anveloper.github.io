@@ -54,7 +54,7 @@ export const mdxComponents: MDXComponents = {
   blockquote: (props) =>
     createElement("blockquote", {
       ...props,
-      className: "border-l-4 border-primary-sky pl-4 my-6 italic text-muted-foreground",
+      className: "border-l-4 border-primary-sky pl-4 my-6 text-muted-foreground",
     }),
   figure: (props) => {
     const isCodeFigure = props["data-rehype-pretty-code-figure"] !== undefined;
@@ -106,12 +106,14 @@ export const mdxComponents: MDXComponents = {
     createElement("th", {
       scope: "col",
       ...props,
-      className: "border-b border-r border-border px-4 py-2 text-left font-semibold last:border-r-0",
+      className:
+        "border-b border-r border-border px-3 md:px-4 py-2 text-left font-semibold whitespace-nowrap last:border-r-0",
     }),
   td: (props) =>
     createElement("td", {
       ...props,
-      className: "border-b border-r border-border px-4 py-2 last:border-r-0 [tr:last-child_&]:border-b-0",
+      className:
+        "border-b border-r border-border px-3 md:px-4 py-2 min-w-24 last:border-r-0 [tr:last-child_&]:border-b-0",
     }),
   img: (props) =>
     createElement("img", {

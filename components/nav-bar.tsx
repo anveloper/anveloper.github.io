@@ -1,6 +1,5 @@
 "use client";
 
-import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
 import { FolderGit2, HomeIcon, LayoutGrid, MailIcon } from "lucide-react";
 import Link from "next/link";
@@ -45,63 +44,57 @@ const socialLinks = [
 
 export const NavBar = () => {
   const pathname = usePathname();
-  const mounted = useMounted();
-
-  if (!mounted) return null;
 
   return (
     <header
       className={cn(
-        "px-6 py-4 min-h-14 flex items-center",
-        "sm:px-8 md:px-12 md:py-2 lg:px-16",
-        "fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm transition-colors"
+        "h-14 px-4 flex items-center",
+        "sm:px-8 md:px-12 lg:px-16",
+        "fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-sm transition-colors"
       )}
     >
-      <nav
-        aria-label="주 네비게이션"
-        className={cn(
-          "w-full max-w-4xl mx-auto",
-          "flex flex-col flex-wrap gap-1 items-start justify-center",
-          "md:flex-row md:items-center md:justify-between "
-        )}
-      >
+      <nav aria-label="주 네비게이션" className="w-full max-w-4xl mx-auto flex items-center justify-between gap-2">
         <HeaderLogo />
 
-        {/* Navigation Links */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center shrink-0">
           {navItems.map((item) => {
             const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.label}
                 href={item.href}
+                aria-label={item.label}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "p-2 md:px-3 text-sm font-medium rounded-md transition-colors",
+                  "size-10 sm:size-auto sm:h-10 sm:px-3 inline-flex items-center justify-center",
+                  "text-sm font-medium rounded-md transition-colors",
                   isActive ? "text-primary-sky" : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <span className="hidden sm:inline">{item.label}</span>
-                <item.icon className="w-4 h-4 sm:hidden" />
+                <item.icon className="w-4 h-4 sm:hidden" aria-hidden />
               </Link>
             );
           })}
 
-          <div className="w-px h-4 bg-border mx-2" />
+          {/* 소셜 링크는 모바일에서 푸터로 넘긴다 — 한 줄 헤더에 들어가지 않는다 */}
+          <div className="hidden sm:flex items-center">
+            <div className="w-px h-4 bg-border mx-2" />
+            {socialLinks.map((social) => (
+              <Link
+                key={social.name}
+                href={social.url}
+                target={social.internal ? undefined : "_blank"}
+                rel={social.internal ? undefined : "noopener noreferrer"}
+                aria-label={social.name}
+                className="size-10 inline-flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <social.icon className="w-4 h-4" aria-hidden />
+              </Link>
+            ))}
+          </div>
 
-          {socialLinks.map((social) => (
-            <Link
-              key={social.name}
-              href={social.url}
-              target={social.internal ? undefined : "_blank"}
-              rel={social.internal ? undefined : "noopener noreferrer"}
-              aria-label={social.name}
-              className="p-2 md:px-3 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <social.icon className="w-4 h-4" />
-            </Link>
-          ))}
-
-          <div className="w-px h-4 bg-border mx-2" />
+          <div className="w-px h-4 bg-border mx-1 sm:mx-2" />
 
           <ThemeSelector />
         </div>

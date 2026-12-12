@@ -29,11 +29,16 @@ const HeaderLogo = ({ autoSwitch = true, interval = 3_000, activeIndex: controll
     <Link
       href="/"
       aria-label="anveloper.dev 홈"
-      className="w-full flex flex-1 font-semibold text-foreground hover:text-primary-sky transition-colors"
+      className="min-w-0 flex-1 font-semibold text-foreground hover:text-primary-sky transition-colors whitespace-nowrap"
     >
-      <span className="w-full relative" aria-hidden="true">
+      {/* 모바일 한 줄 헤더에는 긴 인사말이 들어가지 않아 도메인만 고정으로 보여준다 */}
+      <span className="sm:hidden" aria-hidden="true">
+        {logoTexts[0]}
+      </span>
+      <span className="hidden sm:block relative" aria-hidden="true">
         {logoTexts.map((text, textIdx) => {
-          const chars = text.split("");
+          // 이모지(서로게이트 쌍)를 반으로 자르지 않도록 코드 포인트 단위로 나눈다 — 서버·클라이언트 하이드레이션 불일치 원인
+          const chars = Array.from(text);
           const isActive = textIdx === activeIndex;
           return (
             <span key={text} className={textIdx === 0 ? "relative" : "absolute left-0 top-0"}>

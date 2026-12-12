@@ -58,7 +58,7 @@ export const ProjectList = ({ projects }: { projects: Project[] }) => {
                   type="button"
                   onClick={() => setSelectedTags([])}
                   aria-label="필터 초기화"
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+                  className="size-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -68,11 +68,11 @@ export const ProjectList = ({ projects }: { projects: Project[] }) => {
                 onClick={() => setShowFilter((v) => !v)}
                 aria-label={showFilter ? "필터 닫기" : "필터 열기"}
                 aria-expanded={showFilter}
-                className="relative w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+                className="relative size-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               >
                 <ListFilter className="w-4 h-4" />
                 {selectedTags.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center">
+                  <span className="absolute top-0.5 right-0.5 min-w-4.5 h-4.5 px-1 rounded-full bg-primary text-primary-foreground text-[11px] tabular-nums flex items-center justify-center">
                     {selectedTags.length}
                   </span>
                 )}
@@ -107,9 +107,7 @@ export const ProjectList = ({ projects }: { projects: Project[] }) => {
         <div className="flex flex-col gap-8">
           {grouped.map((group) => (
             <section key={group.key}>
-              <h2 className="mb-3 text-[11px] md:text-xs font-bold uppercase tracking-[0.15em] text-primary-sky/80">
-                {group.label}
-              </h2>
+              <h2 className="mb-3 text-sm font-semibold text-primary-sky">{group.label}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {group.projects.map((project) => (
                   <Link
@@ -118,7 +116,16 @@ export const ProjectList = ({ projects }: { projects: Project[] }) => {
                     className="group flex flex-col gap-3 p-4 bg-secondary/50 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      {project.icon && <img src={project.icon} alt="" className="w-10 h-10 rounded-md shrink-0" />}
+                      {project.icon && (
+                        <img
+                          src={project.icon}
+                          alt=""
+                          width={40}
+                          height={40}
+                          loading="lazy"
+                          className="w-10 h-10 rounded-md shrink-0"
+                        />
+                      )}
                       <div className="min-w-0 flex-1">
                         <h3 className="text-base font-medium text-foreground group-hover:text-primary-sky transition-colors truncate">
                           {project.frontmatter.title as string}
@@ -134,7 +141,7 @@ export const ProjectList = ({ projects }: { projects: Project[] }) => {
                           {typeof project.frontmatter.ai === "string" && (
                             <Badge
                               variant="outline"
-                              className="h-4 px-1.5 text-[10px] font-bold border-primary-sky/50 text-primary-sky"
+                              className="h-5 px-1.5 text-xs font-semibold border-primary-sky/50 text-primary-sky"
                               title={project.frontmatter.ai}
                             >
                               AI

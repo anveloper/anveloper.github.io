@@ -12,9 +12,9 @@ export const PageContainer = ({ children, className, fullHeight = false }: PageC
     <div
       className={cn(
         // 기본 패딩: NavBar 공간 확보
-        "pt-28 pb-8 px-6",
+        "pt-20 pb-16 px-5",
         // 반응형 패딩
-        "sm:px-8 md:px-12 lg:px-16 md:pt-20",
+        "sm:px-8 md:px-12 lg:px-16 md:pt-24 md:pb-24",
         // 높이 설정
         fullHeight ? "min-h-screen flex flex-col" : "min-h-screen",
         className
