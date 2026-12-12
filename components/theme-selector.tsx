@@ -1,5 +1,6 @@
 "use client";
 
+import { useMounted } from "@/hooks/use-mounted";
 import { type Theme, useThemeClass } from "@/hooks/use-theme-class";
 import { cn } from "@/lib/utils";
 import { Moon, Palette, SquareTerminal, Sun } from "lucide-react";
@@ -49,6 +50,8 @@ const currentIconElement = (theme: Theme) => {
 
 export const ThemeSelector = () => {
   const { theme, setTheme } = useThemeClass();
+  // 테마는 localStorage 에서 오므로 서버 HTML 과 어긋나지 않게 아이콘만 마운트 뒤에 그린다
+  const mounted = useMounted();
   const [open, setOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const ref = useRef<HTMLDivElement>(null);
@@ -132,12 +135,13 @@ export const ThemeSelector = () => {
     <div ref={ref} className="relative" onKeyDown={handleKeyDown}>
       <button
         onClick={handleToggle}
-        className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+        type="button"
+        className="size-10 inline-flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors"
         aria-label="테마 선택"
         aria-expanded={open}
         aria-haspopup="listbox"
       >
-        {currentIconElement(theme)}
+        {mounted ? currentIconElement(theme) : <span className="block w-4 h-4" />}
       </button>
 
       {open && (
