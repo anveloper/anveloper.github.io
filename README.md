@@ -9,7 +9,7 @@ Next.js 16과 MDX를 기반으로 구축된 개인 포트폴리오 및 기술 �
 - **MDX 기반 블로그 및 프로젝트 페이지**: 마크다운(Markdown)과 JSX를 함께 사용하여 동적이고 풍부한 콘텐츠를 작성할 수 있습니다.
 - **반응형 내비게이션**: 모바일 및 데스크톱 환경에 최적화된 헤더 스타일 내비게이션을 제공합니다.
 - **테마 토글**: 사용자가 라이트 모드와 다크 모드를 자유롭게 전환할 수 있습니다.
-- **애니메이션 및 UI 컴포넌트**: Motion 및 Magic UI를 활용하여 시각적으로 매력적인 사용자 인터페이스를 구현했습니다.
+- **애니메이션 및 UI 컴포넌트**: CSS 애니메이션(tw-animate-css)과 Radix UI 기반 컴포넌트로 가볍게 구현했습니다.
 - **SEO 최적화**: Next.js의 기능을 활용하여 검색 엔진 최적화에 유리하도록 설계되었습니다.
 
 ## 기술 스택
@@ -19,7 +19,7 @@ Next.js 16과 MDX를 기반으로 구축된 개인 포트폴리오 및 기술 �
 | 프레임워크    | Next.js 16 (App Router, Turbopack)              |
 | UI            | React 19, TypeScript                            |
 | 스타일링      | Tailwind CSS v4, CVA (class-variance-authority) |
-| 애니메이션    | Motion (Framer Motion)                          |
+| 애니메이션    | tw-animate-css                                  |
 | UI 컴포넌트   | Radix UI, shadcn/ui, Magic UI                   |
 | 콘텐츠        | MDX + gray-matter                               |
 | 아이콘        | lucide-react                                    |
@@ -67,8 +67,6 @@ pnpm start
 anveloper.github.io/
 ├── app/                  # Next.js App Router 페이지 및 레이아웃
 ├── components/           # 재사용 가능한 UI 컴포넌트
-│   ├── animation/        # Motion 기반 애니메이션 컴포넌트
-│   ├── magicui/          # Magic UI 컴포넌트
 │   └── ui/               # 기본 UI 요소 (Button, Card, Badge 등)
 ├── hooks/                # 커스텀 React Hooks
 ├── lib/                  # 유틸리티 함수 및 MDX 관련 설정

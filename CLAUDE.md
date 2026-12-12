@@ -22,7 +22,7 @@
 | 프레임워크      | Next.js 16.4.6 (App Router, Turbopack)              |
 | UI              | React 19.3.1, TypeScript 5.9.3                      |
 | 스타일링        | Tailwind CSS v4.3.5, CVA (class-variance-authority) |
-| 애니메이션      | Motion 12.43.0 (Framer Motion)                      |
+| 애니메이션      | tw-animate-css (CSS 키프레임, 홈 히어로 1곳)        |
 | UI 컴포넌트     | Radix UI, shadcn/ui                                 |
 | 콘텐츠          | MDX + gray-matter, remark-gfm, mermaid              |
 | 구문 하이라이팅 | rehype-pretty-code + shiki (듀얼 테마)              |
@@ -70,7 +70,6 @@ hooks/               # 커스텀 React Hooks
 
 lib/                 # 유틸리티 함수
 ├── utils.ts         # cn() 클래스 병합 등
-├── animation.ts     # 모션 variants (sectionReveal, stagger 등)
 ├── mdx-options.ts   # MDX 플러그인 설정
 ├── mdx-components.ts # MDX 렌더링 컴포넌트
 ├── toc.ts           # 목차 추출 유틸리티
