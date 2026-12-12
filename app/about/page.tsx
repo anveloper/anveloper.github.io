@@ -11,11 +11,11 @@ const AboutPage = () => {
     <PageContainer>
       <PageHeader title="About" description="언어로 세상을 표현하는 개발자" />
 
-      <div className="space-y-0">
+      <div>
         {/* 자기소개 */}
-        <section className="py-5 border-b border-border/60">
-          <h2 className="text-sm font-medium text-foreground mb-3">소개</h2>
-          <div className="space-y-2 text-muted-foreground leading-relaxed">
+        <section className="py-6 grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-6 border-b border-border/60">
+          <h2 className="text-sm font-semibold text-foreground sm:pt-0.5">소개</h2>
+          <div className="space-y-3 text-muted-foreground leading-relaxed">
             <p>
               기술을 학습하는데 있어 빠른 습득 속도를 자부합니다. 교육 과정이나 업무 실적에서 중상 이상을
               달성해왔습니다.
@@ -30,8 +30,8 @@ const AboutPage = () => {
         </section>
 
         {/* 경력 */}
-        <section className="py-5 border-b border-border/60">
-          <h2 className="text-sm font-medium text-foreground mb-3">경력</h2>
+        <section className="py-6 grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-6 border-b border-border/60">
+          <h2 className="text-sm font-semibold text-foreground sm:pt-0.5">경력</h2>
           <div className="space-y-2 text-muted-foreground">
             <p>
               <span className="text-primary-sky font-medium">주식회사 블루스톤커넥트</span> 개발팀장 / 과장 · 2026.10.01
@@ -45,20 +45,20 @@ const AboutPage = () => {
         </section>
 
         {/* 관심 분야 */}
-        <section className="py-5 border-b border-border/60">
-          <h2 className="text-sm font-medium text-foreground mb-3">관심 분야</h2>
-          <p className="text-sm text-muted-foreground">{interests.join(" / ")}</p>
+        <section className="py-6 grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-6 border-b border-border/60">
+          <h2 className="text-sm font-semibold text-foreground sm:pt-0.5">관심 분야</h2>
+          <p className="text-muted-foreground">{interests.join(" / ")}</p>
         </section>
 
         {/* 자격증 */}
-        <section className="py-5 border-b border-border/60">
-          <h2 className="text-sm font-medium text-foreground mb-3">자격증</h2>
-          <p className="text-sm text-muted-foreground">정보처리기사 (2023.11) · SQLD (2022.09)</p>
+        <section className="py-6 grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-6 border-b border-border/60">
+          <h2 className="text-sm font-semibold text-foreground sm:pt-0.5">자격증</h2>
+          <p className="text-muted-foreground">정보처리기사 (2023.11) · SQLD (2022.09)</p>
         </section>
 
         {/* 목표 */}
-        <section className="py-5">
-          <h2 className="text-sm font-medium text-foreground mb-3">목표</h2>
+        <section className="py-6 grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-6">
+          <h2 className="text-sm font-semibold text-foreground sm:pt-0.5">목표</h2>
           <p className="text-muted-foreground leading-relaxed">
             기술을 통해 사람들의 일상을 더 편리하게 만드는 것이 목표입니다. 복잡한 문제를 단순하게, 어려운 기술을 쉽게
             전달하며 함께 성장하는 개발 문화를 만들어가고자 합니다.

@@ -34,20 +34,20 @@ const ContactPage = () => {
     <PageContainer>
       <PageHeader title="Contact" description="프로젝트 협업, 채용 문의, 기술적인 질문 등 편하게 연락주세요" />
 
-      <div className="space-y-3">
+      <ul className="border-t border-border/60">
         {contactLinks.map((link) => (
-          <div key={link.title} className="flex items-center gap-4">
-            <span className="text-sm font-medium text-foreground w-16">{link.title}</span>
+          <li key={link.title} className="flex items-center gap-4 min-h-14 border-b border-border/60">
+            <span className="text-sm font-semibold text-foreground w-16 shrink-0">{link.title}</span>
             <a
               href={link.href}
               {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+              className="min-w-0 truncate py-3 text-sm md:text-base text-muted-foreground underline underline-offset-4 decoration-border hover:text-primary-sky hover:decoration-primary-sky transition-colors"
             >
               {link.value}
             </a>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </PageContainer>
   );
 };
