@@ -47,3 +47,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .impeccable.md
+
+# Impeccable 결정 페이지 런타임 산출물
+.impeccable/decision/
