@@ -1,7 +1,10 @@
 import FaviconSwitcher from "@/components/favicon-switcher";
 import { Footer } from "@/components/footer";
 import GoogleAnalytics from "@/components/google-analytics";
+import { SheetFooter } from "@/components/manuscript/sheet-footer";
+import { SheetNav } from "@/components/manuscript/sheet-nav";
 import { NavBar } from "@/components/nav-bar";
+import { Skin } from "@/components/skin";
 
 import type { Metadata } from "next";
 import "./globals.css";
@@ -42,14 +45,13 @@ export const metadata: Metadata = {
 const themeInitScript = `
   (function() {
     try {
-      var theme = localStorage.getItem('theme');
+      var theme = localStorage.getItem('skin');
       var valid = ['light', 'dark', 'korean', 'terminal'];
       var root = document.documentElement;
       root.classList.remove('light', 'dark', 'korean', 'terminal');
+      // 저장된 클래식 테마가 없으면 클래스 없이 둔다 = 원고지 기본 스킨
       if (valid.indexOf(theme) !== -1) {
         root.classList.add(theme);
-      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        root.classList.add('dark');
       }
     } catch (e) {}
   })();
@@ -77,12 +79,12 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
         <a href="#main-content" className="skip-nav">
           본문으로 건너뛰기
         </a>
-        <NavBar />
+        <Skin manuscript={<SheetNav />} classic={<NavBar />} />
 
         <main id="main-content" className="flex-1 flex flex-col" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
+        <Skin manuscript={<SheetFooter />} classic={<Footer />} />
         <FaviconSwitcher />
       </body>
     </html>

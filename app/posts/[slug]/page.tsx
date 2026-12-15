@@ -82,7 +82,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
     return (
       <PageContainer>
-        <PageHeader title="Posts" description="기술 블로그 포스트" />
+        <PageHeader title="Posts" sheetTitle="글" description="기술 블로그 포스트" />
 
         <PostItems posts={paged} />
         <Pagination currentPage={page} totalPages={totalPages} basePath="/posts" />

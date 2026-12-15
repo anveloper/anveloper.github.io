@@ -22,7 +22,7 @@
 | 프레임워크      | Next.js 16.4.6 (App Router, Turbopack)              |
 | UI              | React 19.3.1, TypeScript 5.9.3                      |
 | 스타일링        | Tailwind CSS v4.3.5, CVA (class-variance-authority) |
-| 애니메이션      | tw-animate-css (CSS 키프레임, 홈 히어로 1곳)        |
+| 애니메이션      | CSS 키프레임 (원고지 잉크·도장), tw-animate-css     |
 | UI 컴포넌트     | Radix UI, shadcn/ui                                 |
 | 콘텐츠          | MDX + gray-matter, remark-gfm, mermaid              |
 | 구문 하이라이팅 | rehype-pretty-code + shiki (듀얼 테마)              |
@@ -51,12 +51,14 @@ components/          # 재사용 컴포넌트
 ├── header-logo.tsx  # 로고 텍스트 애니메이션
 ├── nav-bar.tsx      # 네비게이션 헤더
 ├── footer.tsx       # 푸터
+├── manuscript/      # 원고지 스킨 (헤더·푸터·칸·원고 묶음·홈)
+├── skin.tsx         # 원고지/클래식 스킨을 둘 다 렌더하고 CSS로 하나만 표시
 ├── page-container.tsx # 페이지 컨테이너
 ├── pagination.tsx   # 공용 페이지네이션 (Server Component)
 ├── post-navigation.tsx # 이전/다음 포스트 네비게이션
 ├── recent-posts.tsx # 최근 글 목록 (상세 페이지 하단)
 ├── not-found-view.tsx # 콘텐츠 미존재 뷰
-├── theme-selector.tsx # 테마 선택 드롭다운
+├── theme-selector.tsx # 스킨 선택 (원고지 + 클래식 4테마)
 ├── table-of-contents.tsx # 플로팅 목차 (xl 이상)
 ├── mermaid.tsx      # Mermaid 다이어그램 렌더러
 ├── skill-badge.tsx  # shields.io 기술 뱃지
@@ -65,7 +67,7 @@ components/          # 재사용 컴포넌트
 
 hooks/               # 커스텀 React Hooks
 ├── use-mounted.ts   # SSR 마운트 상태 감지
-├── use-theme-class.ts # 테마 감지 (light/dark/korean/terminal)
+├── use-theme-class.ts # 스킨 상태 (localStorage "skin")
 └── use-active-heading.ts # 스크롤 스파이 (TOC용)
 
 lib/                 # 유틸리티 함수
@@ -102,7 +104,8 @@ docs/                # 프로젝트 문서
 - Tailwind CSS 유틸리티 클래스 우선
 - 복잡한 스타일: CVA 패턴 사용
 - 클래스 병합: `cn()` 유틸리티 함수 사용 (`lib/utils.ts`)
-- 테마: CSS 변수 기반 (light/dark/korean/terminal)
+- 스킨: 원고지(기본, html 에 테마 클래스 없음) + 클래식 4테마(light/dark/korean/terminal 클래스). 디자인 규칙은 `DESIGN.md`, 제품 정보는 `PRODUCT.md`
+- 새 페이지 제목은 `PageHeader` 의 `sheetTitle`(한글)로 원고지 칸에 쓴다
 
 ### 파일/폴더 명명
 
@@ -283,7 +286,7 @@ pnpm 설정은 `package.json`의 `pnpm` 필드가 아니라 **`pnpm-workspace.ya
 ### 리뉴얼 시 고려사항
 
 - 기존 MDX 콘텐츠 구조 유지
-- 다크/라이트 모드 지원 유지
+- 원고지 기본 스킨과 클래식 스킨(다크/라이트 등) 전환 유지
 - 정적 빌드 호환성 유지 (GitHub Pages)
 - 반응형 디자인 필수
 - 접근성 (a11y) 고려

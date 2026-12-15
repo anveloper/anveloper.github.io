@@ -3,7 +3,7 @@
 import { useMounted } from "@/hooks/use-mounted";
 import { type Theme, useThemeClass } from "@/hooks/use-theme-class";
 import { cn } from "@/lib/utils";
-import { Moon, Palette, SquareTerminal, Sun } from "lucide-react";
+import { Moon, NotebookPen, Palette, SquareTerminal, Sun } from "lucide-react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -17,26 +17,32 @@ type ThemeOption = {
 
 const themeOptions: ThemeOption[] = [
   {
+    value: "manuscript",
+    label: "원고지",
+    icon: NotebookPen,
+    className: "bg-[#f7f8f4] text-[#16202e] border border-[#6fa287] hover:bg-[#ecf1ea]",
+  },
+  {
     value: "light",
-    label: "라이트",
+    label: "클래식 라이트",
     icon: Sun,
     className: "bg-[#f5f5f7] text-[#1a1a2e] border border-[#1a1a2e]/15 hover:bg-[#eaeaee]",
   },
   {
     value: "dark",
-    label: "다크",
+    label: "클래식 다크",
     icon: Moon,
     className: "bg-[#1e1e2e] text-[#e0e0f0] border border-[#e0e0f0]/15 hover:bg-[#2a2a3e]",
   },
   {
     value: "korean",
-    label: "묵향",
+    label: "클래식 묵향",
     icon: Palette,
     className: "bg-[#e8dcc8] text-[#3d2b1f] border border-[#3d2b1f]/15 hover:bg-[#d4c4a8]",
   },
   {
     value: "terminal",
-    label: "터미널",
+    label: "클래식 터미널",
     icon: SquareTerminal,
     className: "bg-[#0d0d0d] text-[#00ff41] border border-[#00ff41]/15 hover:bg-[#1a1a1a]",
     style: { textShadow: "0 0 5px rgba(0,255,65,0.4)" },
@@ -44,7 +50,7 @@ const themeOptions: ThemeOption[] = [
 ];
 
 const currentIconElement = (theme: Theme) => {
-  const Icon = themeOptions.find((o) => o.value === theme)?.icon ?? Sun;
+  const Icon = themeOptions.find((o) => o.value === theme)?.icon ?? NotebookPen;
   return <Icon className="w-4 h-4" />;
 };
 
@@ -137,7 +143,7 @@ export const ThemeSelector = () => {
         onClick={handleToggle}
         type="button"
         className="size-10 inline-flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="테마 선택"
+        aria-label="스킨 선택"
         aria-expanded={open}
         aria-haspopup="listbox"
       >
@@ -147,7 +153,7 @@ export const ThemeSelector = () => {
       {open && (
         <div
           role="listbox"
-          aria-label="테마 목록"
+          aria-label="스킨 목록"
           aria-activedescendant={focusedIndex >= 0 ? `theme-option-${themeOptions[focusedIndex].value}` : undefined}
           className={cn(
             "absolute right-1/2 translate-x-1/2 top-full mt-2 z-50",

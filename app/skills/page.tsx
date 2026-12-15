@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
 import { SkillBadge } from "@/components/skill-badge";
+import { Skin } from "@/components/skin";
 import { skillCategories } from "@/lib/skill-data";
 
 export const metadata: Metadata = { title: "Skills", description: "기술 스택 및 역량" };
@@ -9,22 +10,54 @@ export const metadata: Metadata = { title: "Skills", description: "기술 스택
 const SkillsPage = () => {
   return (
     <PageContainer>
-      <PageHeader title="Skills" description="기술 스택 및 역량" />
+      <PageHeader title="Skills" sheetTitle="기술" description="기술 스택 및 역량" />
 
-      <div className="space-y-4">
-        {skillCategories.map((category) => (
-          <div key={category.title} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-            <span className="text-sm font-medium text-foreground w-28 sm:text-right shrink-0 pt-0.5">
-              {category.title}
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <SkillBadge key={skill.name} skill={skill} />
-              ))}
-            </div>
+      <Skin
+        manuscript={
+          <div className="border-t border-(--rule-soft)">
+            {skillCategories.map((category) => (
+              <section
+                key={category.title}
+                className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6 py-4 border-b border-(--rule-soft)"
+              >
+                <h2 className="text-base font-bold text-foreground">{category.title}</h2>
+                <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill.name} className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-foreground">{skill.name}</span>
+                      {/* 숙련도 — 원고지 세 칸 중 채운 칸 수 */}
+                      <span className="flex shrink-0" role="img" aria-label={`숙련도 ${skill.level}단계 (3단계 중)`}>
+                        {[1, 2, 3].map((n) => (
+                          <span
+                            key={n}
+                            className={`-ml-px size-3.5 border border-(--rule) ${n <= skill.level ? "bg-(--ink)" : ""}`}
+                          />
+                        ))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
-        ))}
-      </div>
+        }
+        classic={
+          <div className="space-y-4">
+            {skillCategories.map((category) => (
+              <div key={category.title} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                <span className="text-sm font-medium text-foreground w-28 sm:text-right shrink-0 pt-0.5">
+                  {category.title}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <SkillBadge key={skill.name} skill={skill} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        }
+      />
     </PageContainer>
   );
 };
