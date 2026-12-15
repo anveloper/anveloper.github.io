@@ -28,6 +28,23 @@
   font-style: normal;
 }
 
+/* 원고지 스킨 제목용 — KS X 1001 한글 2350자 + 사이트에 쓰인 글자로 서브셋 (2350자 밖의 글자는 원본 MaruBuri 로 폴백) */
+@font-face {
+  font-family: "MaruBuri Sheet";
+  src: url("/fonts/MaruBuri-Regular-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MaruBuri Sheet";
+  src: url("/fonts/MaruBuri-Bold-subset.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
 @font-face {
   font-family: "East Sea Dokdo";
   src: url("/fonts/EastSeaDokdo-Regular.woff2") format("woff2");
@@ -48,7 +65,7 @@
   --color-foreground: var(--foreground);
   --font-sans: "Pretendard Variable", sans-serif;
   --font-mono: "D2Coding Ligature", monospace;
-  --font-serif: "MaruBuri", serif;
+  --font-serif: "MaruBuri Sheet", "MaruBuri", serif;
   --font-brush: "East Sea Dokdo", cursive;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -576,4 +593,149 @@ html {
 
 .dark [data-rehype-pretty-code-figure] code span {
   color: var(--shiki-dark);
+}
+
+/* ══ 원고지 스킨 (기본) ══
+   클래식 4개 테마(light/dark/korean/terminal) 클래스가 없으면 원고지 스킨이다.
+   JS 가 꺼져 있어도 클래스가 없으므로 원고지로 보인다. */
+:root:not(:is(.light, .dark, .korean, .terminal)) {
+  color-scheme: light;
+  --cell: 2.25rem;
+  --paper: #f7f8f4;
+  --rule: #6fa287;
+  --rule-soft: #c4dacb;
+  --ink: #16202e;
+  --pencil: #5f6663;
+  --proof: #d7262b;
+  --radius: 0.125rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --primary-sky: #2f6b4a;
+  --secondary: #ecf1ea;
+  --secondary-foreground: var(--ink);
+  --muted: #ecf1ea;
+  --muted-foreground: var(--pencil);
+  --accent: #ecf1ea;
+  --accent-foreground: var(--ink);
+  --border: var(--rule-soft);
+  --input: var(--rule-soft);
+  --ring: var(--proof);
+}
+
+@media (min-width: 720px) {
+  :root:not(:is(.light, .dark, .korean, .terminal)) {
+    --cell: 2.75rem;
+  }
+}
+
+:is(.light, .dark, .korean, .terminal) .skin-manuscript,
+:root:not(:is(.light, .dark, .korean, .terminal)) .skin-classic {
+  display: none !important;
+}
+
+.skin-manuscript,
+.skin-classic {
+  display: contents;
+}
+
+:root:not(:is(.light, .dark, .korean, .terminal)) {
+  & ::selection {
+    background: color-mix(in srgb, var(--rule) 35%, transparent);
+    color: var(--ink);
+  }
+  & :focus-visible {
+    /* 포커스는 빨간 교정펜 */
+    outline: 2px solid var(--proof);
+    outline-offset: 3px;
+  }
+  & a {
+    text-underline-offset: 0.25em;
+  }
+  & ::-webkit-scrollbar-thumb {
+    background: var(--rule-soft);
+  }
+}
+
+/* 원고지 칸 — 한 칸에 한 글자 */
+.ms-cells {
+  display: flex;
+  /* 폭을 칸의 배수로 내려 맞춰 오른쪽 끝이 반 칸으로 잘리지 않게 한다 */
+  inline-size: round(down, 100%, var(--cell));
+  flex-wrap: wrap;
+  row-gap: calc(var(--cell) * 0.3);
+}
+.ms-cell {
+  inline-size: var(--cell);
+  block-size: var(--cell);
+  margin-inline-start: -1px;
+  border: 1px solid var(--rule);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+.ms-fill {
+  /* 줄의 남은 칸 — 배경 괘선으로 빈 칸을 그린다 */
+  flex: 1 0 0;
+  min-inline-size: 0;
+  block-size: var(--cell);
+  margin-inline-start: -1px;
+  border-block: 1px solid var(--rule);
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: var(--cell) 100%;
+}
+.ms-break {
+  flex-basis: 100%;
+  block-size: 0;
+}
+
+/* 첫 장의 글자가 잉크처럼 칸에 앉는다 — 페이지의 유일한 등장 모션 */
+@keyframes ms-ink {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.25);
+  }
+}
+.ms-ink {
+  display: inline-block;
+  animation: ms-ink 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 22ms);
+}
+
+/* 납품 도장 */
+@keyframes ms-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.6);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-14deg) scale(0.94);
+  }
+}
+.ms-stamp {
+  transform: rotate(-14deg);
+  animation: ms-stamp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 원고지 스킨의 읽기 페이지 — 제목은 마루부리, 태그는 괘선 칸 */
+:root:not(:is(.light, .dark, .korean, .terminal)) {
+  & main :is(h1, h2, h3):not(.sr-only) {
+    font-family: var(--font-serif);
+    letter-spacing: 0;
+  }
+  & [data-slot="badge"] {
+    border-radius: 0;
+    border-color: var(--rule-soft);
+    background: transparent;
+    font-weight: 500;
+  }
 }
