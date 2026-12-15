@@ -1,4 +1,5 @@
 import { PageContainer } from "@/components/page-container";
+import { Skin } from "@/components/skin";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,7 +11,18 @@ export default function NotFound() {
   return (
     <PageContainer>
       <div className="py-24 flex flex-col items-center text-center">
-        <p className="text-6xl font-bold text-muted-foreground/30 mb-6">404</p>
+        <Skin
+          manuscript={
+            <p aria-hidden className="flex mb-6 [--cell:4rem]">
+              {Array.from("404").map((ch, i) => (
+                <span key={i} className="ms-cell text-3xl font-bold text-muted-foreground">
+                  {ch}
+                </span>
+              ))}
+            </p>
+          }
+          classic={<p className="text-6xl font-bold text-muted-foreground/30 mb-6">404</p>}
+        />
         <h1 className="text-2xl font-bold text-foreground mb-2">페이지를 찾을 수 없습니다</h1>
         <p className="text-muted-foreground mb-8">요청하신 페이지가 존재하지 않거나 삭제되었습니다.</p>
         <Link
