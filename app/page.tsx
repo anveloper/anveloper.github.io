@@ -1,6 +1,9 @@
 import { getAllProjects } from "@/_projects";
 import { HomeView } from "@/app/home-view";
+import { ManuscriptHome } from "@/components/manuscript/manuscript-home";
+import { Skin } from "@/components/skin";
 import { categoryGroups, featuredProjects, type HomeProjectGroup } from "@/lib/featured-projects";
+import { toFeaturedFeed } from "@/lib/project-feed";
 
 const HomePage = async () => {
   const all = await getAllProjects();
@@ -28,7 +31,12 @@ const HomePage = async () => {
     }))
     .filter((group) => group.projects.length > 0);
 
-  return <HomeView groupedProjects={groupedProjects} />;
+  return (
+    <Skin
+      manuscript={<ManuscriptHome projects={toFeaturedFeed(all)} />}
+      classic={<HomeView groupedProjects={groupedProjects} />}
+    />
+  );
 };
 
 export default HomePage;
