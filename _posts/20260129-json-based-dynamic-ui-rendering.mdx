@@ -9,6 +9,8 @@ tags: ["Architecture", "React", "UI", "WYSIWYG", "JSON"]
 
 ## 배경: 고정형의 한계
 
+![상점 페이지의 상품 목록 위에 있는 풍경 배너가 볼트와 자물쇠로 고정돼 있다.](/images/posts/json-based-dynamic-ui-rendering/01.webp)
+
 멀티테넌트 스토어 플랫폼을 만들면서, 처음에는 페이지 타입별로 미리 정의된 레이아웃(고정형)을 사용했다. 관리자는 `layoutConfig` JSON에서 텍스트, 이미지, 색상 등을 설정할 수 있지만, 요소의 배치 순서나 섹션 구조는 코드에 고정되어 있었다.
 
 이 방식은 비개발자도 쉽게 스토어를 구성할 수 있다는 장점이 있지만, "로고 위치를 바꾸고 싶다", "섹션 순서를 변경하고 싶다"는 요구를 코드 수정 없이는 해결할 수 없었다.
@@ -21,6 +23,8 @@ tags: ["Architecture", "React", "UI", "WYSIWYG", "JSON"]
 | 유연성        | 제한적 (정해진 옵션만)             | 완전 자유 (중첩 구조 가능) |
 
 ## 핵심 설계: "로직은 고정, 배치는 자유"
+
+![두 페이지에서 풍경 배너와 톱니바퀴 블록의 위아래 위치가 바뀌고 화살표가 블록의 이동을 나타낸다.](/images/posts/json-based-dynamic-ui-rendering/02.webp)
 
 자유형 페이지의 설계 철학은 **비즈니스 로직과 레이아웃을 분리**하는 것이다.
 
@@ -52,6 +56,8 @@ tags: ["Architecture", "React", "UI", "WYSIWYG", "JSON"]
 핵심은 **비즈니스 로직은 동일**하고, 레이아웃 자유도만 달라진다는 것이다.
 
 ## UINode 데이터 구조
+
+![페이지 노드가 이미지와 상품 목록으로 갈라지고 상품 목록 아래에 가방과 머그잔 노드가 연결돼 있다.](/images/posts/json-based-dynamic-ui-rendering/03.webp)
 
 모든 UI는 `UINode` 트리로 표현된다. `React.createElement`와 유사한 구조다.
 
@@ -104,6 +110,8 @@ interface NodeStyle {
 
 ## 허용 요소와 기능 블록
 
+![톱니바퀴가 달린 상품 그리드 옆에 풍경 이미지와 장바구니, 설정 슬라이더가 각각 독립된 블록으로 놓여 있다.](/images/posts/json-based-dynamic-ui-rendering/04.webp)
+
 ### HTML 요소
 
 컨테이너(`div`, `section`, `header`, `footer`), 텍스트(`h1`~`h6`, `p`), 링크(`a`, `button`), 미디어(`img`) 등 안전한 HTML 요소만 허용한다.
@@ -148,6 +156,8 @@ function ProductListComponent({ props, className, style }) {
 
 ## 렌더링: 버전 자동 감지
 
+![노드 트리와 일렬로 나열된 블록이 중앙의 선택 장치를 거쳐 서로 다른 페이지 레이아웃으로 이어진다.](/images/posts/json-based-dynamic-ui-rendering/05.webp)
+
 `FlexiblePageRenderer`가 `layoutConfig`의 구조를 분석하여 적절한 렌더러를 자동 선택한다.
 
 ```typescript
@@ -164,6 +174,8 @@ if (layoutConfig.components) {
 `RootNodeRenderer`는 노드 트리를 재귀적으로 순회하면서, HTML 요소는 `React.createElement`로, 특수 컴포넌트는 `SpecialComponentRenderer`로 렌더링한다.
 
 ## 보안: XSS 방지
+
+![초록색 원과 사각형은 세 단계의 필터를 통과해 문서에 들어가고 빨간 가시 모양은 첫 필터 앞에서 걸러진다.](/images/posts/json-based-dynamic-ui-rendering/06.webp)
 
 사용자가 입력한 JSON을 그대로 렌더링하면 XSS 공격에 노출된다. 렌더링 전에 다단계 검증을 수행한다.
 
@@ -193,6 +205,8 @@ isSafeUrl("javascript:alert(1)"); // false
 ```
 
 ## WYSIWYG 비주얼 빌더
+
+![왼쪽 노드 트리와 오른쪽 속성 패널 사이에서 커서가 선택한 풍경 이미지를 점선 영역으로 옮긴다.](/images/posts/json-based-dynamic-ui-rendering/07.webp)
 
 관리자가 코드 없이 페이지를 구성할 수 있는 비주얼 빌더를 구현했다.
 
@@ -235,6 +249,8 @@ const newRoot = moveNode(rootNode, "node-id", "new-parent-id", newIndex);
 
 ## 테넌트 타입 시스템
 
+![나란히 선 세 상점에 고정된 패널, 커서로 선택하는 타일, 점선 안의 반짝임이 각각 표시돼 있다.](/images/posts/json-based-dynamic-ui-rendering/08.webp)
+
 이 UI 시스템은 테넌트 타입 분기와 연결된다.
 
 ```prisma
@@ -257,6 +273,8 @@ return <FixedHeroPage />;
 신규 테넌트는 처음 관리자 페이지에 진입할 때 타입 선택 모달이 표시되며, 이후에도 설정에서 변경할 수 있다. 기존 고정형 `layoutConfig`는 그대로 동작하므로 마이그레이션 부담이 없다.
 
 ## 마무리
+
+![블록 배치가 서로 다른 두 페이지가 아래쪽의 톱니바퀴 하나에 함께 연결돼 있다.](/images/posts/json-based-dynamic-ui-rendering/09.webp)
 
 이 시스템의 핵심은 **비즈니스 로직의 재사용**이다. 상품 목록 조회, 회원가입 인증, 옵션 선택 같은 로직은 고정형과 자유형에서 동일한 API와 유틸리티를 공유한다. 달라지는 것은 이 로직이 어떤 레이아웃에 배치되느냐 뿐이다.
 

@@ -9,6 +9,8 @@ tags: ["LangGraph", "Multi-Agent", "Python", "Claude API", "AI"]
 
 ## LangGraph와 멀티 에이전트 패턴
 
+![서로 다른 모양의 노드 다섯 개가 중앙에 겹쳐 놓은 공유 상태 시트와 선으로 연결돼 있다.](/images/posts/langgraph-multi-agent-workflow/01.webp)
+
 LangGraph는 LangChain 팀이 개발한 **그래프 기반 에이전트 오케스트레이션 프레임워크**다. 기존 LangChain이 체인(순차 파이프라인) 중심이라면, LangGraph는 DAG(Directed Acyclic Graph)와 순환 그래프를 모두 지원하여 조건부 분기, 재시도 루프, 병렬 실행 같은 복잡한 워크플로우를 선언적으로 정의할 수 있다.
 
 핵심 개념은 **StateGraph**다. 노드(에이전트/함수)가 공유 상태를 읽고 쓰며, 엣지가 실행 순서를 정의한다. 상태는 불변(immutable)으로 관리되어, 에이전트가 상태를 업데이트할 때마다 새 버전이 생성된다. 이 덕분에 워크플로우의 각 단계를 추적하고 디버깅할 수 있다.
@@ -19,11 +21,15 @@ LangGraph는 LangChain 팀이 개발한 **그래프 기반 에이전트 오케�
 
 ## 배경
 
+![참조 카드와 돋보기, 연필, 직각자가 하나의 기하학적 디자인을 둘러싸고 있다.](/images/posts/langgraph-multi-agent-workflow/02.webp)
+
 AI 기반 디자인 템플릿 생성 시스템을 설계하면서, 단일 LLM 호출로는 해결할 수 없는 문제에 부딪혔다. 사용자 요청을 분석하고, 기존 템플릿에서 참고할 만한 것을 검색하고, 새 디자인을 생성하고, 유효성을 검증하는 과정을 하나의 프롬프트로 처리하면 품질이 떨어진다.
 
 Genspark AI의 Mixture-of-Agents(MoA) 패턴에서 영감을 받았다. 여러 전문 에이전트가 각자 역할을 수행하고 결과를 합쳐 하나의 결과물을 만드는 구조다. 이 패턴을 디자인 템플릿 도메인에 적용하기 위해 LangGraph를 선택했다.
 
 ## 왜 LangGraph인가
+
+![도형이 담긴 카드가 마름모 분기점에 도달하면 경로가 앞으로 가는 길과 출발점으로 돌아가는 길로 나뉜다.](/images/posts/langgraph-multi-agent-workflow/03.webp)
 
 LangChain 팀이 만든 그래프 기반 에이전트 오케스트레이션 프레임워크다. 선택한 이유는 명확하다.
 
@@ -33,6 +39,8 @@ LangChain 팀이 만든 그래프 기반 에이전트 오케스트레이션 프�
 - **비동기 지원**: `ainvoke`(일괄), `astream`(스트리밍) async/await 네이티브 실행
 
 ## 5개 에이전트 설계
+
+![분기 도형, 돋보기가 놓인 카드, 패턴 격자, 연필이 놓인 도안, 검증용 체가 화살표로 차례로 이어진다.](/images/posts/langgraph-multi-agent-workflow/04.webp)
 
 MoA 패턴을 디자인 템플릿 도메인에 맞게 5개 에이전트로 구성했다.
 
@@ -53,6 +61,8 @@ Claude API는 **이중 모델 전략**을 사용한다. 복잡한 추론이 필�
 
 ## 워크플로우 구조
 
+![연필로 그린 도안과 돋보기로 검사한 도안 사이를 화살표가 순환하며 빨간 조각을 생성 단계로 돌려보낸다.](/images/posts/langgraph-multi-agent-workflow/05.webp)
+
 ```mermaid
 flowchart LR
     S["START"] --> O["orchestrate"]
@@ -68,6 +78,8 @@ flowchart LR
 핵심은 validate → generate 재시도 루프다. Validator가 실패를 반환하면, 실패 사유를 Generator에 전달하여 수정된 XML을 재생성한다.
 
 ## 공유 상태 (State)
+
+![여러 도형이 선을 따라 중앙의 모자이크에 연결되어 각기 다른 무늬로 하나의 공유 상태를 이룬다.](/images/posts/langgraph-multi-agent-workflow/06.webp)
 
 LangGraph의 핵심은 `TypedDict` 기반 공유 상태다. 각 에이전트(노드)가 상태의 일부를 읽고, 자신의 결과를 병합한다.
 
@@ -104,6 +116,8 @@ class WorkflowState(TypedDict):
 에이전트 간 XML 구조 정보, 스타일 속성, 사용자 선호도가 State를 통해 자연스럽게 공유된다.
 
 ## 노드 함수 구현
+
+![여섯 칸짜리 상태 카드가 톱니바퀴 노드에 들어가고 갱신된 줄무늬 타일 하나가 나온다.](/images/posts/langgraph-multi-agent-workflow/07.webp)
 
 각 노드는 `WorkflowState`를 받아 부분 상태 업데이트를 반환하는 async 함수다.
 
@@ -159,6 +173,8 @@ Generator는 재시도 시 `validation_feedback`을 받아 수정 사항을 반�
 
 ## 그래프 정의
 
+![원형 노드들을 지난 경로가 마름모에서 종료 지점과 이전 생성 노드로 갈라진다.](/images/posts/langgraph-multi-agent-workflow/08.webp)
+
 ```python
 from langgraph.graph import END, StateGraph
 
@@ -192,6 +208,8 @@ def build_graph() -> StateGraph:
 
 ## SSE 스트리밍
 
+![노드에서 나온 작은 봉투들이 곡선을 따라 진행 상황을 점으로 표시하는 모니터로 전달된다.](/images/posts/langgraph-multi-agent-workflow/09.webp)
+
 `astream(stream_mode="updates")`는 각 노드 실행 완료 시마다 상태 업데이트를 yield한다. 이를 SSE 이벤트로 변환하면 프론트엔드에서 진행 상황을 실시간으로 보여줄 수 있다.
 
 ```python
@@ -215,6 +233,8 @@ async for chunk in compiled.astream(initial_state, stream_mode="updates"):
 
 ## 에러 처리
 
+![빨간 오류 표시 뒤로 재시도 간격을 나타내는 세 개의 호가 점점 길어진다.](/images/posts/langgraph-multi-agent-workflow/10.webp)
+
 각 노드는 외부 서비스(LLM API, DB) 호출 시 에러를 처리한다.
 
 | 에러                 | 대응                                  |
@@ -224,6 +244,8 @@ async for chunk in compiled.astream(initial_state, stream_mode="updates"):
 | DB 연결 실패         | 빈 결과 반환, 워크플로우 계속         |
 
 ## 성능 프로파일
+
+![초시계 아래에서 연필이 그려진 생성 구간이 다섯 단계의 시간 막대 중 가장 큰 부분을 차지한다.](/images/posts/langgraph-multi-agent-workflow/11.webp)
 
 | 단계 | 에이전트                         | 예상 소요 시간 |
 | ---- | -------------------------------- | -------------- |
@@ -236,6 +258,8 @@ async for chunk in compiled.astream(initial_state, stream_mode="updates"):
 전체 성공 시 ~17-22초, 재시도 1회 시 ~30-37초. Generator가 전체 시간의 50-70%를 차지하는 병목이다.
 
 ## 비용 구조
+
+![작업 분기와 패턴 분석을 나타내는 도형 아래에는 동전이 하나씩 놓이고 생성 단계를 나타내는 연필 아래에는 동전이 높이 쌓여 있다.](/images/posts/langgraph-multi-agent-workflow/12.webp)
 
 워크플로우 1회 실행 비용:
 
@@ -252,6 +276,8 @@ async for chunk in compiled.astream(initial_state, stream_mode="updates"):
 Generator가 전체 비용의 80% 이상을 차지한다.
 
 ## 정리
+
+![여러 도형이 하나의 도안을 이루고 그 위에는 진행 상태를 나타내는 점들이, 아래에는 되돌아가는 화살표가 있다.](/images/posts/langgraph-multi-agent-workflow/13.webp)
 
 LangGraph로 멀티 에이전트 워크플로우를 구현하면서 느낀 점:
 

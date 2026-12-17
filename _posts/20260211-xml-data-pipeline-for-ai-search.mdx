@@ -9,6 +9,8 @@ tags: ["ETL", "Data Pipeline", "pgvector", "OpenAI", "Python"]
 
 ## RAG 데이터 파이프라인: 비정형 데이터의 ETL
 
+![불규칙한 조각들이 깔때기를 지나 일정한 크기의 사각형으로 정렬되고 점과 선으로 연결된 망을 이룬다.](/images/posts/xml-data-pipeline-for-ai-search/01.webp)
+
 RAG(Retrieval-Augmented Generation)에서 검색 품질은 곧 생성 품질이다. 아무리 좋은 LLM을 사용해도, 검색 결과가 부정확하면 출력도 부정확하다. 그래서 RAG 시스템의 성패는 **데이터 파이프라인의 품질**에 달려 있다.
 
 RAG 데이터 파이프라인은 본질적으로 **비정형 데이터를 위한 ETL**이다. 전통적인 ETL이 행(row)과 키(key) 단위로 데이터를 변환한다면, RAG ETL은 청크(chunk)와 임베딩(embedding) 단위로 변환한다. 파이프라인의 주요 단계는 다음과 같다.
@@ -25,11 +27,15 @@ RAG 데이터 파이프라인은 본질적으로 **비정형 데이터를 위한
 
 ## 배경
 
+![복잡하게 얽힌 디자인 카드들 가운데 돋보기가 꽃잎 무늬 하나를 확대해 보여 준다.](/images/posts/xml-data-pipeline-for-ai-search/02.webp)
+
 디자인 AI 시스템의 RAG를 위해서는 기존 XML 디자인 템플릿을 벡터 검색 가능한 상태로 만들어야 한다. 레거시 시스템의 DB에 수백만 건의 XML 디자인 데이터가 저장되어 있는데, 이를 그대로 사용할 수 없다. XML 태그와 속성의 노이즈가 임베딩 품질을 떨어뜨리기 때문이다.
 
 목표는 100만 건부터 시작하여 최대 2,000만 건까지 단계적으로 인덱싱하는 것이다. 이를 위해 5단계 ETL 파이프라인을 설계했다.
 
 ## 파이프라인 전체 흐름
+
+![데이터베이스에서 트리 구조와 색상 견본, 벡터 점들을 거쳐 구획이 나뉜 저장소까지 한 줄로 이어진다.](/images/posts/xml-data-pipeline-for-ai-search/03.webp)
 
 ```mermaid
 flowchart LR
@@ -69,6 +75,8 @@ flowchart LR
 
 ## 1단계: 추출 (Extract)
 
+![데이터베이스에서 나온 문서가 명함, 티셔츠, 접지 전단지 세 종류로 나뉘어 쌓인다.](/images/posts/xml-data-pipeline-for-ai-search/04.webp)
+
 레거시 DB에서 상품 분류(POD_TYPE, 카테고리)와 XML 데이터를 조인하여 추출한다.
 
 ```sql
@@ -92,6 +100,8 @@ POD_TYPE별로 분리된 CSV 파일로 덤프한다. PostgreSQL COPY와의 호�
 ```
 
 ## 2단계: 파싱 (Parse)
+
+![풍경이 담긴 템플릿 하나가 배경, 색상 블록, 그림, 빈 텍스트 영역으로 나뉜다.](/images/posts/xml-data-pipeline-for-ai-search/05.webp)
 
 XML 템플릿은 4가지 요소 타입(`backgroundimage`, `colorbox`, `picturebox`, `textbox`)으로 구성된다. lxml으로 파싱하여 색상, 폰트, 좌표 등 구조적 데이터를 추출한다.
 
@@ -121,6 +131,8 @@ def decode_color(value: int) -> str:
 - 텍스트 내용은 3중 URL 디코딩 (`unquote(unquote(unquote(encoded)))`)
 
 ## 3단계: 메타데이터 추출 — 하이브리드 전략 (Transform)
+
+![색상 격자와 점으로 연결된 잎사귀가 하나의 카드에 합쳐진다.](/images/posts/xml-data-pipeline-for-ai-search/06.webp)
 
 이 단계가 파이프라인의 핵심이다. **코드 기반 추출과 AI 기반 추출을 결합**하여 비용을 최소화하면서 의미적 품질을 확보한다.
 
@@ -211,6 +223,8 @@ XML 원본 자체를 임베딩하지 않는 이유는, XML 태그와 속성의 �
 
 ## 4단계: 임베딩 (Embed)
 
+![서로 다른 무늬의 카드 묶음이 작은 점들로 바뀌어 여러 벡터 군집을 이룬다.](/images/posts/xml-data-pipeline-for-ai-search/07.webp)
+
 OpenAI text-embedding-3-large로 3072차원 벡터를 생성한다. 2048건씩 배치로 처리한다.
 
 ```python
@@ -231,6 +245,8 @@ async def embed_batch(texts: list[str]) -> list[list[float]]:
 Batch API를 사용하면 표준 요금 대비 50% 할인을 받을 수 있다. 처리 완료까지 최대 24시간이지만, 1회성 인덱싱이므로 충분하다.
 
 ## 5단계: 적재 (Load)
+
+![무늬 카드와 벡터 점들이 두 경로를 따라 연결망이 그려진 데이터베이스로 들어간다.](/images/posts/xml-data-pipeline-for-ai-search/08.webp)
 
 메타데이터는 PostgreSQL COPY로 빠르게 적재하고, 벡터는 asyncpg `executemany`로 삽입한다.
 
@@ -257,6 +273,8 @@ async def insert_vectors(templates: list[dict], vectors: list[list[float]]):
 
 ## 에러 처리: 체크포인트와 격리
 
+![초록색 타일은 깃발이 달린 체크포인트를 통과하고 금이 간 빨간 타일만 아래쪽 받침대에 격리된다.](/images/posts/xml-data-pipeline-for-ai-search/09.webp)
+
 100만 건 처리 중 오류가 발생하면 처음부터 다시 하지 않는다. 마지막으로 성공한 SEQNO를 체크포인트로 기록하여 이어서 처리한다.
 
 ```python
@@ -278,6 +296,8 @@ async def process_all_embeddings(templates, batch_size=2048):
 
 ## 단계별 비용
 
+![색상 격자, 잎사귀, 풍경 그림 아래에 동전이 단계별 비용에 따라 점점 높게 쌓여 있다.](/images/posts/xml-data-pipeline-for-ai-search/10.webp)
+
 | Phase   | 내용                          | API 비용  | 검색 품질              |
 | ------- | ----------------------------- | --------- | ---------------------- |
 | Phase 1 | 코드 메타데이터 + 임베딩      | **$19.5** | 구조적 데이터 기반     |
@@ -287,6 +307,8 @@ async def process_all_embeddings(templates, batch_size=2048):
 Phase 1의 검색 품질이 충분하면 Phase 2를 건너뛸 수 있다. Phase 3의 이미지 분석은 비용이 높으므로 텍스트 기반 검색 품질 평가 후 결정한다.
 
 ## 정리
+
+![카드 더미 위의 양팔저울에서 색상 견본과 점으로 연결된 잎사귀가 균형을 이룬다.](/images/posts/xml-data-pipeline-for-ai-search/11.webp)
 
 이 파이프라인에서 가장 중요한 결정은 **하이브리드 메타데이터 추출 전략**이다.
 
