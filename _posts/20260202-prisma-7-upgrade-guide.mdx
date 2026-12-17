@@ -9,6 +9,8 @@ tags: ["Prisma", "ORM", "Next.js", "Migration"]
 
 ## Prisma 7이란
 
+![초록색 폴더에서 커다란 톱니바퀴가 빠져나오고 가벼운 종이비행기가 오른쪽으로 날아간다.](/images/posts/prisma-7-upgrade-guide/01.webp)
+
 2025년 출시된 Prisma 7은 ORM의 아키텍처를 근본적으로 바꾼 메이저 업데이트다. 가장 큰 변화는 **Rust Query Engine의 제거**다. Prisma 6까지 쿼리 실행에 사용하던 ~14MB의 Rust 바이너리를 걷어내고, 순수 TypeScript/JavaScript로 재작성했다. 결과적으로 번들 크기가 **90% 감소**(14MB → 1.6MB)하고, 대규모 결과셋에서 쿼리 속도가 최대 **3배 향상**되었다.
 
 ### 주요 Breaking Changes
@@ -34,6 +36,8 @@ tags: ["Prisma", "ORM", "Next.js", "Migration"]
 
 ## 배경
 
+![세로 점선을 경계로 왼쪽에는 서버가, 오른쪽에는 노트북이 놓여 있다.](/images/posts/prisma-7-upgrade-guide/02.webp)
+
 운영 중인 대규모 프로젝트에서 Prisma 5.20을 7.3으로 업그레이드했다. 버전 숫자만 보면 단순해 보이지만, 이번 업그레이드의 핵심은 **서버 모듈과 클라이언트 모듈의 경계가 엄격해졌다**는 점이다.
 
 | 패키지                  | 이전 버전 | 현재 버전    |
@@ -43,6 +47,8 @@ tags: ["Prisma", "ORM", "Next.js", "Migration"]
 | @prisma/adapter-mariadb | -         | 7.3.0 (신규) |
 
 ## 무엇이 달라졌는가
+
+![서버에 연결된 둥근 플러그와 노트북의 네모난 단자 사이에 작은 빨간 불꽃이 튄다.](/images/posts/prisma-7-upgrade-guide/03.webp)
 
 ### 클라이언트 생성 방식
 
@@ -71,6 +77,8 @@ import { ProductStatus } from "@prisma/client"; // ❌ 서버 모듈 import 오�
 Prisma 5에서는 Enum이나 타입을 서버/클라이언트 구분 없이 `@prisma/client`에서 가져올 수 있었다. Prisma 7에서는 이것이 불가능해졌다.
 
 ## 해결 방법: browser.ts 패턴
+
+![커다란 톱니바퀴는 필터 앞에 남고 초록색 원과 사각형만 필터를 통과해 노트북 화면에 나타난다.](/images/posts/prisma-7-upgrade-guide/04.webp)
 
 클라이언트 컴포넌트 전용 export 파일을 만들어 해결했다.
 
@@ -125,6 +133,8 @@ import type { Product } from "@prisma/client"; // ❌
 
 ## 멀티 스키마 환경에서의 처리
 
+![초록색과 남색 데이터베이스에서 각각 서버와 노트북으로 이어지는 두 갈래 경로가 나란히 그려져 있다.](/images/posts/prisma-7-upgrade-guide/05.webp)
+
 이 프로젝트는 메인 DB와 서브 DB, 두 개의 MySQL 데이터베이스를 사용한다. 각 스키마별로 browser.ts를 별도로 관리해야 했다.
 
 ```typescript
@@ -141,6 +151,8 @@ import { ECStatus } from "@/lib/prisma/ec/enums";
 
 ## 마이그레이션 과정
 
+![계단을 따라 여섯 개의 초록색 점이 이어지고 한 장에서 시작한 문서가 여러 묶음을 거쳐 폴더에 모인다.](/images/posts/prisma-7-upgrade-guide/06.webp)
+
 단계별로 커밋을 분리하여 진행했다.
 
 | 단계 | 작업                                          | 파일 수 |
@@ -155,6 +167,8 @@ import { ECStatus } from "@/lib/prisma/ec/enums";
 전체적으로 50개 이상의 파일을 수정했다. 빌드 시 오류로 잡히기 때문에 누락은 없었지만, 한 번에 모두 변경하면 디버깅이 어려우므로 단계별로 나누어 진행하는 것을 권장한다.
 
 ## 정리
+
+![폴더에서 갈라진 두 경로 중 하나는 톱니바퀴가 달린 서버로 곧장 이어지고 다른 하나는 방패를 거쳐 노트북으로 이어진다.](/images/posts/prisma-7-upgrade-guide/07.webp)
 
 Prisma 7 업그레이드의 핵심은 **서버와 클라이언트의 모듈 경계가 엄격해졌다**는 점이다.
 

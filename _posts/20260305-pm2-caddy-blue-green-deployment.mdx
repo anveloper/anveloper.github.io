@@ -9,6 +9,8 @@ tags: ["DevOps", "Deployment", "PM2", "Caddy", "Blue-Green"]
 
 ## 문제: 빌드 중 서비스 중단
 
+![커다란 톱니바퀴가 서버 위의 빌드 폴더를 눌러 균열이 생기고 서버의 신호선이 끊긴다.](/images/posts/pm2-caddy-blue-green-deployment/01.webp)
+
 기존 배포 방식은 단순했다.
 
 ```mermaid
@@ -24,12 +26,16 @@ flowchart LR
 
 ## 목표
 
+![다리 위 컨베이어가 구슬을 계속 나르는 동안 아래에서는 기중기가 새 교량 부재를 들어 올린다.](/images/posts/pm2-caddy-blue-green-deployment/02.webp)
+
 - 빌드 중에도 기존 서비스 정상 운영
 - 새 버전 준비 완료 후 즉시 전환
 - 실패 시 즉시 롤백
 - Docker 없이 PM2 + Caddy만으로 구현
 
 ## 아키텍처
+
+![중앙 스위치에서 왼쪽 활성 서버로는 초록색 실선이, 오른쪽 대기 서버로는 점선이 이어진다.](/images/posts/pm2-caddy-blue-green-deployment/03.webp)
 
 ```mermaid
 flowchart TD
@@ -48,6 +54,8 @@ flowchart TD
 | PM2 이름      | `my-store-blue` | `my-store-green` |
 
 ## 구현
+
+![왼쪽 폴더에는 작동 중인 서버와 맥박 파형이 있고 오른쪽 폴더에는 돋보기로 살펴보는 톱니바퀴가 있다.](/images/posts/pm2-caddy-blue-green-deployment/04.webp)
 
 ### Next.js 빌드 디렉토리 분리
 
@@ -224,6 +232,8 @@ jobs:
 
 ## 주의사항
 
+![디스크 두 묶음을 올린 저울의 바늘이 빨간색 한계 구간을 가리킨다.](/images/posts/pm2-caddy-blue-green-deployment/05.webp)
+
 | 항목               | 내용                                                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | 디스크             | `.next-blue` + `.next-green` 두 빌드 유지 (각 ~200MB)                                                                    |
@@ -233,6 +243,8 @@ jobs:
 | 스크립트 자기 갱신 | `deploy.sh` 내부에서 `git pull`로 파일이 업데이트되지만, 이미 bash 메모리에 로드된 스크립트에는 반영되지 않음            |
 
 ## 배포 흐름 요약
+
+![빌드를 뜻하는 톱니바퀴와 상태 확인을 뜻하는 체크 표시가 두 서버를 번갈아 잇는 순환 화살표 위에 놓여 있다.](/images/posts/pm2-caddy-blue-green-deployment/06.webp)
 
 ```mermaid
 flowchart TD
@@ -249,6 +261,8 @@ flowchart TD
 ```
 
 ## 마무리
+
+![체크 표시가 있는 방패 안에 두 폴더가 나란히 있고 초록색 폴더에만 케이블이 연결돼 있다.](/images/posts/pm2-caddy-blue-green-deployment/07.webp)
 
 Docker 없이도 Blue-Green 배포를 구현할 수 있다. 핵심은 세 가지다.
 

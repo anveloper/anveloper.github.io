@@ -9,6 +9,8 @@ tags: ["Next.js", "React", "NextAuth", "Migration"]
 
 ## 배경
 
+![폴더 묶음이 점선으로 이어진 세 단의 계단을 차례로 올라간다.](/images/posts/nextjs-16-upgrade-guide/01.webp)
+
 운영 중인 대규모 프로젝트(900개 이상 파일, 80개 이상 페이지)를 Next.js 14에서 16까지 단계적으로 업그레이드했다. React 18에서 19로, NextAuth v4에서 v5로의 전환도 함께 진행되었기에 단순한 버전 범프와는 거리가 멀었다.
 
 | 패키지    | 시작 버전 | 중간 버전 | 최종 버전     |
@@ -20,6 +22,8 @@ tags: ["Next.js", "React", "NextAuth", "Migration"]
 업그레이드는 14→15→16 순서로 진행했다. 한 번에 두 메이저 버전을 건너뛰는 것은 위험하므로, 각 단계에서 빌드가 정상적으로 통과하는 것을 확인한 뒤 다음 단계로 넘어갔다. 이 글에서는 각 단계에서 만난 주요 변경사항과 대응 방법을 정리한다.
 
 ## 사전 준비: 의존성 정리
+
+![초록색 블록들이 연결된 의존성 그래프에서 퍼즐 조각이 점선으로 표시된 빈자리로 내려간다.](/images/posts/nextjs-16-upgrade-guide/02.webp)
 
 본격적인 업그레이드 전에 14.2.35 패치까지 먼저 올리면서 의존성을 정리했다. 보안 패치(CVE-2025-66478, CVE-2025-29927 등) 적용과 함께 사용하지 않는 패키지를 제거하고, 누락된 의존성을 추가했다.
 
@@ -39,6 +43,8 @@ tags: ["Next.js", "React", "NextAuth", "Migration"]
 업그레이드 전에 의존성을 깨끗하게 정리해두면 이후 단계에서 문제의 원인을 좁히기가 수월하다. 특히 peer dependency 경고가 사라지면 실제 호환성 문제와 단순 경고를 구분하기 쉬워진다.
 
 ## Phase 1: Next.js 14 → 15
+
+![컨베이어 위의 빈 문서들이 압인기를 지나면서 모래시계 표시가 찍힌 문서로 바뀐다.](/images/posts/nextjs-16-upgrade-guide/03.webp)
 
 Next.js 15는 프레임워크의 방향성이 크게 바뀐 버전이다. 단순 API 변경 외에도 캐싱 철학, 보안 모델, 개발 경험 전반에 걸친 변화가 있었다.
 
@@ -155,6 +161,8 @@ const sd = searchParams.st ? new Date(String(searchParams.st)) : new Date();
 codemod 적용 후 빌드를 확인하고, 15 버전에서의 안정성을 검증한 뒤 다음 단계로 넘어갔다.
 
 ## Phase 2: Next.js 15 → 16
+
+![양쪽에 놓인 문서 여섯 장이 중앙의 큰 자물쇠 하나에 연결돼 있다.](/images/posts/nextjs-16-upgrade-guide/04.webp)
 
 이 단계에서 React 19와 NextAuth v5 전환이 함께 이루어졌다. Next.js 16은 15에서 시작된 변화를 완성하면서 동시에 상당한 양의 Breaking Change를 포함하고 있다.
 
@@ -301,9 +309,7 @@ export const authConfig: NextAuthConfig = {
       },
     }),
   ],
-  callbacks: {
-    /* ... */
-  },
+  callbacks: {/* ... */},
 };
 
 // lib/auth.ts
@@ -499,6 +505,8 @@ Next.js 16에서는 `next dev`와 `next build`가 별도의 출력 디렉토리�
 ```
 
 ## 정리
+
+![높이가 다른 문서 더미 네 개 중 가장 높은 더미의 종이 층이 돋보기 안에 확대돼 보인다.](/images/posts/nextjs-16-upgrade-guide/05.webp)
 
 14에서 16까지, 두 번의 메이저 업그레이드에서 수정된 파일 수를 정리하면 다음과 같다.
 

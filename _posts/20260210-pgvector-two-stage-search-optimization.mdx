@@ -9,6 +9,8 @@ tags: ["pgvector", "PostgreSQL", "Vector Search", "RAG", "OpenAI"]
 
 ## pgvector: PostgreSQL의 벡터 검색 확장
 
+![하나의 원통형 데이터베이스에 관계형 표와 벡터 연결망이 나란히 담겨 있다.](/images/posts/pgvector-two-stage-search-optimization/01.webp)
+
 pgvector는 PostgreSQL에 벡터 유사도 검색 기능을 추가하는 오픈소스 확장이다. 전용 벡터 DB(Pinecone, Milvus, Qdrant)와 달리, **기존 PostgreSQL 인프라에서 관계형 데이터와 벡터를 통합 관리**할 수 있다는 것이 최대 장점이다. 별도 인프라 없이 JOIN, 트랜잭션, 인덱스 등 PostgreSQL의 모든 기능을 벡터 데이터와 함께 사용할 수 있다.
 
 ### 인덱스: HNSW vs IVFFlat
@@ -31,6 +33,8 @@ v0.8.0에서는 **반복 스캐닝**(iterative scan)이 추가되어, 필터 조
 
 ## 배경
 
+![다양한 무늬의 템플릿 사이에서 돋보기가 남색 반원 하나만 있는 명함을 비춘다.](/images/posts/pgvector-two-stage-search-optimization/02.webp)
+
 디자인 템플릿 AI 생성 시스템에서 RAG(검색 증강 생성)를 구현해야 했다. 사용자가 "미니멀한 흑백 명함"이라고 요청하면, DB에서 유사한 기존 템플릿을 검색하여 AI가 참고하도록 하는 구조다.
 
 문제는 규모다. 기본 템플릿 ~1,000만 건, 사용자 커스텀 포함 최대 ~2,000만 건의 XML 디자인 데이터를 벡터 검색해야 한다. 전용 벡터 DB(Milvus, Pinecone)를 도입하면 인프라 복잡도가 올라가고, 메타데이터와의 조인이 번거롭다.
@@ -38,6 +42,8 @@ v0.8.0에서는 **반복 스캐닝**(iterative scan)이 추가되어, 필터 조
 PostgreSQL의 pgvector 확장을 선택했다. 관계형 데이터와 벡터를 단일 DB에서 통합 관리할 수 있기 때문이다. 하지만 2,000만 건 규모의 벡터 인덱스를 메모리에 올리려면 서버 사양이 상당히 높아야 했다. 이 문제를 해결한 것이 **2단계 검색 전략**이다.
 
 ## 2단계 검색이란
+
+![셔츠와 명함, 접지물로 갈라지는 세 경로 중 명함을 거친 초록색 화살표가 유사한 명함을 찾는 돋보기로 이어진다.](/images/posts/pgvector-two-stage-search-optimization/03.webp)
 
 사용자 입력에서 **생산 타입(POD_TYPE)을 먼저 분류**한 뒤, 해당 파티션 내에서만 벡터 검색을 수행하는 전략이다.
 
@@ -66,6 +72,8 @@ flowchart TD
 Stage 1의 POD_TYPE 분류는 LLM(Orchestrator)이 수행한다. "명함 만들어줘" → `namecard`, "티셔츠 디자인" → `tshirt`처럼 비교적 단순한 분류 작업이므로, 별도 비용 없이 기존 오케스트레이션 과정에서 함께 처리한다.
 
 ## 스키마 설계: halfvec + 파티셔닝
+
+![도형으로 구분한 세 칸에 얇은 카드가 빼곡히 꽂혀 있고 각 칸의 맨 앞 카드에는 서로 다른 연결망이 그려져 있다.](/images/posts/pgvector-two-stage-search-optimization/04.webp)
 
 ### 핵심 테이블
 
@@ -122,6 +130,8 @@ SET hnsw.ef_search = 100;
 
 ## 검색 쿼리
 
+![한 점에서 뻗어 나온 벡터 중 빨간 점으로 표시한 검색 벡터와 각도가 작은 두 벡터가 초록색으로 강조돼 있다.](/images/posts/pgvector-two-stage-search-optimization/05.webp)
+
 ```sql
 SELECT "SEQNO", "NAME", "POD_TYPE",
        1 - ("EMBEDDING" <=> $1::halfvec) AS similarity
@@ -147,6 +157,8 @@ rows = await pool.fetch(
 ```
 
 ## 인프라 비용 비교: 핵심 효과
+
+![서버 여섯 대와 높은 동전 더미에서 서버 한 대와 낮은 동전 더미로 화살표가 내려간다.](/images/posts/pgvector-two-stage-search-optimization/06.webp)
 
 2단계 검색의 가장 큰 가치는 **검색 속도 향상이 아닌 인프라 사이징 최적화**다.
 
@@ -182,6 +194,8 @@ HNSW 인덱스는 메모리에 올라가야 성능이 나온다. 2단계 검색�
 
 ## 인덱싱 전략별 비교
 
+![네 가지 인덱싱 전략을 꽃 모양의 연결망으로 나타내고 작은 세 그룹으로 나뉜 두 번째 전략을 초록색 아치로 강조했다.](/images/posts/pgvector-two-stage-search-optimization/07.webp)
+
 4가지 전략을 검토했다.
 
 | 전략                         | 차원       | 인덱스          | 특징                              |
@@ -203,6 +217,8 @@ HNSW 인덱스는 메모리에 올라가야 성능이 나온다. 2단계 검색�
 
 ## 임베딩 비용
 
+![문서 네 장을 따로 처리할 때는 동전 네 개가, 한 묶음으로 처리할 때는 동전 두 개가 표시된다.](/images/posts/pgvector-two-stage-search-optimization/08.webp)
+
 | 항목             | 값                            |
 | ---------------- | ----------------------------- |
 | 모델             | OpenAI text-embedding-3-large |
@@ -218,6 +234,8 @@ HNSW 인덱스는 메모리에 올라가야 성능이 나온다. 2단계 검색�
 
 ## 단계별 확장 로드맵
 
+![세 칸으로 나뉜 보관함의 구조는 그대로인 채 초록색 카드가 단계마다 더 높이 쌓인다.](/images/posts/pgvector-two-stage-search-optimization/09.webp)
+
 처음부터 파티셔닝으로 시작하여, Phase 전환 시 스키마 마이그레이션을 제거했다.
 
 ```mermaid
@@ -228,6 +246,8 @@ flowchart LR
 Phase 1부터 파티셔닝을 적용하면 100만 건에서 오버헤드는 무시할 수준이면서, Phase 2/3 전환 시 데이터만 추가하면 된다.
 
 ## 정리
+
+![열 구역으로 나뉜 원에서 돋보기가 초록색 구역 하나만 확대해 연결망 속 빨간 점을 보여 준다.](/images/posts/pgvector-two-stage-search-optimization/10.webp)
 
 2단계 검색 전략의 핵심은 세 가지다.
 

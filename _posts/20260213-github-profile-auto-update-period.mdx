@@ -9,6 +9,8 @@ tags: ["GitHub Actions", "GitHub Profile", "Automation", "CI/CD"]
 
 ## GitHub 프로필 README
 
+![서류 가방이 그려진 프로필 문서에서 경력 기간을 나타내는 점들을 따라 화살표가 달력으로 이어진다.](/images/posts/github-profile-auto-update-period/01.webp)
+
 GitHub는 사용자명과 동일한 이름의 저장소에 `README.md`를 두면, 프로필 페이지 상단에 해당 내용을 표시해준다. 개발자들은 이 공간을 활용해 자기소개, 기술 스택, GitHub 통계 등을 보여준다.
 
 나도 프로필에 경력 정보를 표시하고 있는데, "2년 11개월차"처럼 **현재 시점 기준 경력 기간**을 함께 적어두었다. 문제는 이걸 매달 수동으로 바꿔야 한다는 것이다. 까먹으면 한두 달 밀리기도 하고, 사소하지만 은근히 신경 쓰인다.
@@ -16,6 +18,8 @@ GitHub는 사용자명과 동일한 이름의 저장소에 `README.md`를 두면
 그래서 GitHub Actions의 `schedule` 트리거를 사용해서 매월 1일에 자동으로 갱신되도록 만들었다.
 
 ## 전체 구조
+
+![달력에서 주판과 한 칸이 바뀐 문서로 이어진 흐름이 종료와 업로드 두 갈래로 나뉜다.](/images/posts/github-profile-auto-update-period/02.webp)
 
 동작 흐름은 단순하다.
 
@@ -34,6 +38,8 @@ flowchart LR
 ```
 
 ## 워크플로우 전체 코드
+
+![설정 파일 한 장에 달력과 톱니바퀴, 갱신 화살표, 업로드 기호가 차례로 연결돼 있다.](/images/posts/github-profile-auto-update-period/03.webp)
 
 `.github/workflows/period.yml` 파일 하나로 완성된다.
 
@@ -89,6 +95,8 @@ jobs:
 ```
 
 ## 단계별 해설
+
+![달력과 시계 사이의 주판에서 구슬 열두 개와 나머지 세 개가 떨어져 있어 연수와 남은 개월 수를 보여 준다.](/images/posts/github-profile-auto-update-period/04.webp)
 
 ### 1. 트리거 설정
 
@@ -161,6 +169,8 @@ fi
 
 ## README 작성 시 주의할 점
 
+![돋보기로 확대한 문서에 같은 도형 조합이 두 번 나타나고 아래쪽 조합 옆에 빨간 점이 찍혀 있다.](/images/posts/github-profile-auto-update-period/05.webp)
+
 워크플로우가 `(N년 M개월차)` 패턴을 sed로 찾아 바꾸기 때문에, README에서 해당 패턴의 형식을 정확히 맞춰야 한다.
 
 ```markdown
@@ -174,6 +184,8 @@ fi
 다른 곳에 같은 패턴이 있으면 함께 바뀌니, 경력 기간 표시에만 이 형식을 사용하는 것이 좋다.
 
 ## 실제 커밋 히스토리
+
+![시간축에 일정한 간격으로 놓인 커밋 다섯 개가 첫 칸을 초록색으로 칠한 달력에 각각 연결돼 있다.](/images/posts/github-profile-auto-update-period/06.webp)
 
 이 워크플로우는 2025년 8월 20일에 처음 만들었다. 이후 매월 1일에 자동 커밋이 생성되고 있다.
 
@@ -189,6 +201,8 @@ fi
 
 ## 응용: 여러 경력을 관리하는 경우
 
+![서류 가방 세 개에서 서로 다른 시점에 시작한 경력 막대가 현재를 나타내는 같은 세로선까지 이어진다.](/images/posts/github-profile-auto-update-period/07.webp)
+
 경력이 여러 개라면 `START_DATE`를 배열로 관리하고, 각각에 대해 계산 후 치환하면 된다. 또는 고유한 HTML 주석을 마커로 활용할 수도 있다.
 
 ```markdown
@@ -203,6 +217,8 @@ sed -i -E \
 ```
 
 ## 개선: 마커 기반 자동 감지
+
+![여러 문서 위의 돋보기가 한 쌍의 초록색 마커 사이에 있는 달력과 그 아래의 경력 기간 표시를 확대한다.](/images/posts/github-profile-auto-update-period/08.webp)
 
 위의 아이디어를 발전시켜 워크플로우 자체를 개선했다. 날짜를 워크플로우에 하드코딩하는 대신, **마크다운 파일 안의 HTML 주석 마커에서 날짜를 자동으로 추출**하는 방식이다.
 
@@ -352,6 +368,8 @@ sed -i "s|<!-- period:${DATE} -->.*<!-- /period -->|<!-- period:${DATE} -->(${PE
 > **주의**: 퇴사한 경력에 마커를 달면 오늘 기준으로 기간이 계속 갱신된다. 퇴사한 경력은 마커 없이 고정값으로 작성하는 것이 좋다.
 
 ## 마무리
+
+![두 마커 사이의 구슬과 톱니바퀴가 달력 위에 놓이고 커다란 순환 화살표가 전체를 감싼다.](/images/posts/github-profile-auto-update-period/09.webp)
 
 간단한 shell 스크립트와 GitHub Actions cron만으로 프로필 경력 정보를 자동으로 관리할 수 있다.
 

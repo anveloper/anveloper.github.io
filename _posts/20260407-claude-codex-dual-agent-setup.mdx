@@ -9,6 +9,8 @@ tags: ["Claude Code", "Codex", "AI", "개발환경"]
 
 ## 왜 두 개를 같이 쓰나
 
+![회로 위에서 남색과 초록색 돋보기가 겹치는 부분에 빨간 벌레가 보인다.](/images/posts/claude-codex-dual-agent-setup/01.webp)
+
 Claude Code MAX 하나만으로도 충분한 작업이 많지만, 최근 두 가지 한계를 자주 느꼈다.
 
 1. **같은 버그를 두세 번 시도해도 못 푸는 케이스** — 한 모델의 사고 패턴에 갇히는 느낌
@@ -18,6 +20,8 @@ Claude Code MAX 하나만으로도 충분한 작업이 많지만, 최근 두 가
 마침 OpenAI Codex Plus 프로모션을 사용하지 않았었고, [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) 플러그인을 통해 Claude Code 안에서 Codex를 서브 에이전트처럼 호출할 수 있다는 걸 알게 되어 듀얼 세팅을 구성했다.
 
 ## 설치
+
+![화면에 열쇠가 표시된 노트북의 연결 단자를 향해 초록색 플러그가 놓여 있다.](/images/posts/claude-codex-dual-agent-setup/02.webp)
 
 ### 1. Codex CLI 설치 + 로그인
 
@@ -40,6 +44,8 @@ Claude Code 안에서 다음을 차례로 실행한다.
 `/codex:setup`이 통과하면 `/codex:rescue`, `/codex:review` 명령을 바로 쓸 수 있다. 요구사항은 Node.js 18.18+ 와 ChatGPT 구독(또는 OpenAI API 키).
 
 ## 역할 분담 설계
+
+![서류철 위의 남색 로봇 팔이 돋보기가 달린 초록색 로봇 팔에 문서 한 장을 건넨다.](/images/posts/claude-codex-dual-agent-setup/03.webp)
 
 두 에이전트를 그냥 같이 띄운다고 협업이 자동으로 되진 않는다. **누가 무엇을 하고, 언제 위임하는지**를 명확히 해야 충돌이 없다.
 
@@ -78,6 +84,8 @@ Claude Code 안에서 다음을 차례로 실행한다.
 - 동일 파일 동시 편집 절대 금지
 
 ## 영구 세팅 (다음 세션에서도 유지)
+
+![연녹색 폴더 안에 문서와 메모리 칩이 클립으로 묶여 있다.](/images/posts/claude-codex-dual-agent-setup/04.webp)
 
 설정을 매번 알려주지 않으려면 두 레이어로 박아둬야 한다.
 
@@ -134,6 +142,8 @@ How to apply:
 
 ## 실제 워크플로 예시
 
+![프린터 앞의 돋보기 너머로 톱니바퀴 두 개 사이에 낀 빨간 조각이 보인다.](/images/posts/claude-codex-dual-agent-setup/06.webp)
+
 ### 예시 1: OAuth 콜백 리뷰
 
 ```
@@ -160,6 +170,8 @@ Claude: 패치 적용 후 타입 체크 통과 확인, 커밋합니다.
 ```
 
 ## 느낀 점
+
+![문서와 톱니바퀴가 각각 놓인 두 경로가 하나로 합쳐지는 지점에 도장이 놓여 있다.](/images/posts/claude-codex-dual-agent-setup/07.webp)
 
 - **두 모델의 시각 차이가 실제로 도움된다.** 같은 코드에 대해 Claude는 구조/일관성 위주, Codex는 엣지 케이스/보안 위주로 보는 경향이 느껴진다.
 - **커밋 권한은 한쪽에 몰아두는 게 좋다.** 양쪽이 다 커밋하면 메시지 스타일이 흐트러지고, 협업 규칙이 있는 팀에서는 일관성이 깨진다.

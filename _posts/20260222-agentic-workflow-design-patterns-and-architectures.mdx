@@ -9,6 +9,8 @@ tags: ["AI", "Agentic Workflow", "Design Pattern", "Agent Architecture"]
 
 ## Agentic Workflow란
 
+![톱니바퀴 주위에서 지도와 렌치, 돋보기를 잇는 화살표가 순환하고 오른쪽으로 뻗은 화살표는 결과물인 초록색 마름모를 가리킨다.](/images/posts/agentic-workflow-design-patterns-and-architectures/01.webp)
+
 기존 LLM 사용 방식은 "질문 → 답변"의 단일 턴(Single-turn)이다. 사용자가 프롬프트를 입력하면 LLM이 텍스트를 생성하고, 그것으로 끝이다. 복잡한 작업은 사람이 직접 여러 번 반복하며 결과를 조합해야 한다.
 
 Agentic Workflow는 이와 다르다. LLM이 **자율적으로 판단하고, 도구를 사용하며, 반복적으로 문제를 해결**하는 워크플로우다.
@@ -32,6 +34,8 @@ Andrew Ng은 2024년 이렇게 말했다.
 핵심 메시지는 세 가지다. GPT-3.5를 Agentic으로 쓰면 GPT-4 Zero-shot보다 성능이 좋을 수 있고, 한 번에 완벽한 답을 기대하지 말고 반복적으로 개선해야 하며, 이는 사람이 초안 → 검토 → 수정 → 완성하는 과정과 동일하다.
 
 ## 핵심 구성 요소
+
+![중앙의 조절 다이얼이 추론을 나타내는 뇌, 도구를 나타내는 렌치, 기억을 나타내는 파일 묶음과 연결되어 있다.](/images/posts/agentic-workflow-design-patterns-and-architectures/02.webp)
 
 Agentic Workflow는 4가지 구성 요소로 이루어진다.
 
@@ -70,6 +74,8 @@ flowchart TD
 ```
 
 ## 4가지 Agentic 디자인 패턴
+
+![자기 성찰을 나타내는 순환 화살표, 도구 사용을 나타내는 렌치, 계획을 나타내는 점선 경로, 협업을 나타내는 연결망이 그려진 퍼즐 네 조각이 맞물려 있다.](/images/posts/agentic-workflow-design-patterns-and-architectures/03.webp)
 
 Andrew Ng이 제안한 4가지 핵심 패턴이다. 각각 독립적으로 사용할 수도 있고, 조합하여 더 강력한 시스템을 만들 수도 있다.
 
@@ -167,6 +173,8 @@ flowchart LR
 실제 프로젝트에서는 이 4가지 패턴을 **조합**하여 사용한다. 예를 들어 Agent A가 Planning + Tool Use를 수행하고, Agent B가 Reflection + Tool Use로 결과를 검증하는 식이다.
 
 ## Agent 아키텍처 스펙트럼
+
+![일렬로 이어진 노드가 세 갈래의 병렬 경로로 나뉜 뒤 여러 노드를 거느린 초록색 중심점에 다시 모인다.](/images/posts/agentic-workflow-design-patterns-and-architectures/04.webp)
 
 Anthropic의 "Building Effective Agents" 가이드는 Agent 아키텍처를 복잡도 순으로 정리한다. 핵심 원칙은 **가능한 한 가장 단순한 구조를 사용하라**는 것이다.
 
@@ -277,6 +285,8 @@ flowchart TD
 
 ## 실사례: Genspark AI
 
+![톱니바퀴에서 뻗은 경로 중 하나가 빨간 장벽에서 방향을 바꿔 필름을 거쳐 발표 화면으로 이어지는 경로에 합류한다.](/images/posts/agentic-workflow-design-patterns-and-architectures/05.webp)
+
 Genspark은 2025년 AI 검색 엔진에서 **Agentic AI Workspace**로 전환한 대표적인 사례다. 4가지 패턴을 모두 조합하여 L4 자율 에이전트를 구현했다.
 
 ```mermaid
@@ -309,6 +319,8 @@ flowchart TD
 핵심 철학은 **"Less Control, More Tools"**다. 사전 정의된 워크플로우 대신 Agent가 자율적으로 경로를 결정하고, 실패해도 Backtrack으로 복구한다. 이 접근법으로 출시 45일 만에 ARR $36M을 달성하고 Series B $275M 투자를 유치했다.
 
 ## 정리
+
+![여러 갈래로 굽이치는 경로 아래에서 돋보기가 초록색 노드 세 개를 직선으로 잇는 단순한 경로를 확대해 보여 준다.](/images/posts/agentic-workflow-design-patterns-and-architectures/06.webp)
 
 Agentic Workflow의 4가지 디자인 패턴은 각각 품질 향상(Reflection), 능력 확장(Tool Use), 복잡도 관리(Planning), 확장성(Multi-Agent)을 담당한다. Agent 아키텍처는 Prompt Chaining부터 Autonomous Agent까지 복잡도 스펙트럼이 존재하며, 핵심 원칙은 **가능한 한 가장 단순한 구조를 사용하는 것**이다.
 

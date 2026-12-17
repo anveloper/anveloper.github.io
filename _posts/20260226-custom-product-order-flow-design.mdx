@@ -9,6 +9,8 @@ tags: ["Architecture", "E-commerce", "UX", "Payment"]
 
 ## 기본 주문 흐름
 
+![색상 선택과 티셔츠 디자인을 거쳐 장바구니로 가는 경로와 곧바로 주문하는 경로가 포장 상자에서 만난다.](/images/posts/custom-product-order-flow-design/01.webp)
+
 커스텀 상품(티셔츠, 폰케이스 등) 플랫폼의 주문 흐름은 일반 이커머스와 다르다. 상품 선택 후 **옵션 선택 → 디자인 편집 → 장바구니 → 주문서**라는 고유한 단계가 있다.
 
 ```mermaid
@@ -31,6 +33,8 @@ flowchart LR
 `order` 모드에서는 장바구니를 거치지 않고 즉시 주문이 생성된다.
 
 ## 현장결제 (On-Site Payment)
+
+![팝업 매장 카운터에서 스마트폰이 티셔츠 옆 키오스크의 QR 코드를 스캔한다.](/images/posts/custom-product-order-flow-design/02.webp)
 
 팝업 스토어에서 고객이 키오스크로 상품을 선택하고, 매장에서 직접 결제하는 워크플로우다.
 
@@ -97,6 +101,8 @@ ORDER_FORM 페이지가 비활성화되면 장바구니에서 직접 주문을 �
 
 ## 디자인 퍼스트 모드
 
+![종이에 그린 잎사귀 무늬가 장바구니에 담긴 크기와 색상이 다른 두 티셔츠에 그대로 적용되어 있다.](/images/posts/custom-product-order-flow-design/03.webp)
+
 기존 흐름은 "옵션 선택 → 디자인"이지만, 디자인 퍼스트 모드에서는 순서를 뒤바꾼다.
 
 | 항목                | 기존                    | 디자인 퍼스트    |
@@ -128,6 +134,8 @@ optionTree: { "S": { "화이트": { sku: "TS-S-W", price: 20000 } ... } }
 
 ## 배송비 정책
 
+![양팔저울 한쪽에는 상자 두 개와 동전 하나가, 다른 쪽에는 상자마다 동전이 하나씩 놓여 있다.](/images/posts/custom-product-order-flow-design/04.webp)
+
 주문 생성 시 4가지 배송비 정책을 지원한다.
 
 | 정책         | `Order.shippingAmount`   | `OrderItem.shippingPrice` |
@@ -138,6 +146,8 @@ optionTree: { "S": { "화이트": { sku: "TS-S-W", price: 20000 } ... } }
 | `freeOver`   | 기준 미달 시 최대 배송비 | 0                         |
 
 ## 주문 상태 관리
+
+![준비 완료 알림이 울린 상자에서 매장 수령과 배송으로 갈라진 두 경로가 확인 표시에서 다시 만난다.](/images/posts/custom-product-order-flow-design/05.webp)
 
 ```mermaid
 flowchart LR
@@ -151,6 +161,8 @@ flowchart LR
 READY 상태 전환 시 알림톡이 자동 발송된다 ("상품 준비 완료, 매장에서 수령 가능합니다").
 
 ## 마무리
+
+![중앙의 스위치 세 개가 배송 차량, QR 코드 키오스크, 디자인용 티셔츠와 연필, 장바구니에 연결되어 있다.](/images/posts/custom-product-order-flow-design/06.webp)
 
 이 시스템의 설계 원칙은 **같은 코드베이스에서 다양한 주문 흐름을 지원**하는 것이다. 온라인 배송, 현장 수령(QR), 현장 확인(직접), 디자인 퍼스트 — 모두 같은 `Order`, `OrderItem`, `Payment` 모델을 사용하면서 `TenantPolicyConfig`의 플래그 조합으로 분기한다.
 
