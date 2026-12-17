@@ -19,6 +19,12 @@ import Link from "next/link";
 
 const PAGE_SIZE = 10;
 
+// 본문 첫 줄의 `# 제목` 은 헤더 h1 과 겹친다 (h1 중복)
+const stripTitle = (content: string) => content.replace(/^\s*# [^\n]*\n/, "");
+
+// 첫 섹션 이미지를 공유 카드로, 없으면 사이트 기본 OG
+const firstImage = (content: string) => content.match(/\/images\/posts\/[^\s)"']+\.webp/)?.[0] ?? "/og.png";
+
 export async function generateStaticParams() {
   const posts = await getAllPosts();
   const totalPages = Math.ceil(posts.length / PAGE_SIZE);
@@ -39,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
 
   const { title, description, tags } = post.frontmatter;
+  const image = firstImage(post.content);
 
   return {
     title,
@@ -48,12 +55,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       type: "article",
-      url: `/posts/${slug}`,
+      url: `/posts/${slug}/`,
+      images: image,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: image,
     },
   };
 }
@@ -104,10 +113,25 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     );
   }
 
-  const tocItems = extractToc(post.content);
+  const content = stripTitle(post.content);
+  const tocItems = extractToc(content);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.frontmatter.title,
+    description: post.frontmatter.description,
+    datePublished: post.frontmatter.date,
+    image: `https://anveloper.dev${firstImage(post.content)}`,
+    url: `https://anveloper.dev/posts/${slug}/`,
+    author: { "@type": "Person", name: "안성진", url: "https://anveloper.dev/" },
+  };
 
   return (
     <PageContainer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <TableOfContents items={tocItems} />
       <Link
         href="/posts"
@@ -136,7 +160,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </header>
 
       <article className="prose prose-neutral dark:prose-invert max-w-none">
-        <MDXRemote source={post.content} components={mdxComponents} options={mdxOptions} />
+        <MDXRemote source={content} components={mdxComponents} options={mdxOptions} />
       </article>
 
       {(() => {
