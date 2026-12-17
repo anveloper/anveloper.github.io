@@ -119,6 +119,8 @@ export const mdxComponents: MDXComponents = {
     createElement("img", {
       ...props,
       alt: props.alt || "",
+      loading: "lazy",
+      decoding: "async",
       className: "rounded-lg my-6 max-w-full h-auto",
     }),
   strong: (props) =>
