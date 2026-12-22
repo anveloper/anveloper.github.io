@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/3gn6fe7qosguy.css","style"]
+:HL["/_next/static/chunks/3gmv1d3j5kow-.css","style"]
 :HL["/fonts/PretendardVariable-subset.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"legacy-migration","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"JEDYGW3gZd0y9-maWnxsF","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
+0:{"b":"0YlkDp8xRMr-YQDqGkr74","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
