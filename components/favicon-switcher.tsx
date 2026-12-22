@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-type Theme = "manuscript" | "light" | "dark" | "korean" | "terminal";
+type Theme = "tiles" | "light" | "dark" | "korean" | "terminal";
 
 const FaviconSwitcher = () => {
   useEffect(() => {
@@ -28,7 +28,7 @@ const FaviconSwitcher = () => {
     const getActiveTheme = (): Theme => {
       const saved = localStorage.getItem("skin") as Theme | null;
       if (saved === "dark" || saved === "light" || saved === "korean" || saved === "terminal") return saved;
-      return "manuscript";
+      return "tiles";
     };
 
     setFavicon(getActiveTheme());

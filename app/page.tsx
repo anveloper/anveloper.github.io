@@ -1,39 +1,50 @@
+import { getAllPosts } from "@/_posts";
 import { getAllProjects } from "@/_projects";
 import { HomeView } from "@/app/home-view";
-import { ManuscriptHome } from "@/components/manuscript/manuscript-home";
 import { Skin } from "@/components/skin";
-import { categoryGroups, featuredProjects, type HomeProjectGroup } from "@/lib/featured-projects";
-import { toFeaturedFeed } from "@/lib/project-feed";
+import { TilesHome } from "@/components/tiles/tiles-home";
+import { toPostCard } from "@/lib/post-card";
+import { categoryGroups, type HomeProjectGroup } from "@/lib/project-groups";
+import { toProjectTile } from "@/lib/project-tiles";
+
+const HOME_TILES = 6;
+const HOME_POSTS = 6;
 
 const HomePage = async () => {
-  const all = await getAllProjects();
-  const bySlug = new Map(all.map((p) => [p.slug, p]));
+  const [projects, posts] = await Promise.all([getAllProjects(), getAllPosts()]);
 
-  // _projects(MDX)를 단일 소스로, featured-projects의 순서·단축 설명을 덧입히고
-  // frontmatter의 category로 그룹화한다 (빌드 타임, 정적 export)
+  // 최신순으로 `tile` 이 있는 프로젝트만 — 새 프로젝트가 맨 앞에 오고 오래된 것은 /projects 로 밀려난다
+  const tiles = projects
+    .map(toProjectTile)
+    .filter((t) => t.featured)
+    .slice(0, HOME_TILES);
+
   const groupedProjects: HomeProjectGroup[] = categoryGroups
     .map((group) => ({
       key: group.key,
       label: group.label,
-      projects: featuredProjects
-        .map((f) => {
-          const p = bySlug.get(f.slug);
-          if (!p || p.frontmatter.category !== group.key) return null;
-          return {
-            slug: f.slug,
-            title: p.frontmatter.title as string,
-            summary: f.summary,
-            tags: (p.frontmatter.tags as string[]) ?? [],
-            icon: p.icon,
-          };
-        })
-        .filter((p): p is HomeProjectGroup["projects"][number] => p !== null),
+      projects: projects
+        .filter((p) => p.frontmatter.category === group.key)
+        .map((p) => ({
+          slug: p.slug,
+          title: p.frontmatter.title as string,
+          summary: (p.frontmatter.summary ?? p.frontmatter.description ?? "") as string,
+          tags: (p.frontmatter.tags as string[]) ?? [],
+          icon: p.icon,
+        })),
     }))
     .filter((group) => group.projects.length > 0);
 
   return (
     <Skin
-      manuscript={<ManuscriptHome projects={toFeaturedFeed(all)} />}
+      tiles={
+        <TilesHome
+          tiles={tiles}
+          projectCount={projects.length}
+          posts={posts.slice(0, HOME_POSTS).map(toPostCard)}
+          postCount={posts.length}
+        />
+      }
       classic={<HomeView groupedProjects={groupedProjects} />}
     />
   );

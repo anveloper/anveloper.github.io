@@ -25,3 +25,6 @@ export function extractToc(rawMarkdown: string): TocItem[] {
 
   return items;
 }
+
+/** 본문 첫 줄의 `# 제목` 은 헤더 h1 과 겹친다 (h1 중복) */
+export const stripTitle = (content: string) => content.replace(/^\s*# [^\n]*\n/, "");

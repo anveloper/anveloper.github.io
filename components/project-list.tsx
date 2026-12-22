@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/page-header";
 import { TechBadge } from "@/components/skill-badge";
-import { categoryGroups } from "@/lib/featured-projects";
+import { categoryGroups } from "@/lib/project-groups";
 import { FolderKanban, ListFilter, X } from "lucide-react";
 
 type Project = {
