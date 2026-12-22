@@ -34,7 +34,7 @@ const ContactPage = () => {
     <PageContainer>
       <PageHeader
         title="Contact"
-        sheetTitle="연락"
+        koTitle="연락"
         description="프로젝트 협업, 채용 문의, 기술적인 질문 등 편하게 연락주세요"
       />
 

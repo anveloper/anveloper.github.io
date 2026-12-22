@@ -3,7 +3,7 @@
 import { useMounted } from "@/hooks/use-mounted";
 import { type Theme, useThemeClass } from "@/hooks/use-theme-class";
 import { cn } from "@/lib/utils";
-import { Moon, NotebookPen, Palette, SquareTerminal, Sun } from "lucide-react";
+import { LayoutGrid, Moon, Palette, SquareTerminal, Sun } from "lucide-react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -17,10 +17,10 @@ type ThemeOption = {
 
 const themeOptions: ThemeOption[] = [
   {
-    value: "manuscript",
-    label: "원고지",
-    icon: NotebookPen,
-    className: "bg-[#f7f8f4] text-[#16202e] border border-[#6fa287] hover:bg-[#ecf1ea]",
+    value: "tiles",
+    label: "작업 타일",
+    icon: LayoutGrid,
+    className: "bg-white text-[#17211d] border border-[#17211d]/25 hover:bg-[#eef1ef]",
   },
   {
     value: "light",
@@ -50,7 +50,7 @@ const themeOptions: ThemeOption[] = [
 ];
 
 const currentIconElement = (theme: Theme) => {
-  const Icon = themeOptions.find((o) => o.value === theme)?.icon ?? NotebookPen;
+  const Icon = themeOptions.find((o) => o.value === theme)?.icon ?? LayoutGrid;
   return <Icon className="w-4 h-4" />;
 };
 

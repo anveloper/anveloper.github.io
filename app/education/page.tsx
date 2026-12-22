@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Education & Experience", description
 const EducationPage = () => {
   return (
     <PageContainer>
-      <PageHeader title="Education & Experience" sheetTitle="이력" description="학력 및 경력 사항" />
+      <PageHeader title="Education & Experience" koTitle="이력" description="학력 및 경력 사항" />
 
       <div className="space-y-0">
         {timeline.map((item, index) => (

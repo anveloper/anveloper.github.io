@@ -7,7 +7,13 @@
         "rule": "design-system-font",
         "value": "east sea dokdo",
         "createdAt": "2026-12-15T03:00:43.500Z",
-        "reason": "클래식 스킨(묵향 테마) 보존용 서체. DESIGN.md 는 원고지 스킨만 기록한다"
+        "reason": "클래식 스킨(묵향 테마) 보존용 서체. DESIGN.md 는 작업 타일 스킨만 기록한다"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "maruburi",
+        "createdAt": "2026-12-22T00:00:00.000Z",
+        "reason": "클래식 스킨(묵향 테마) 보존용 서체. DESIGN.md 는 작업 타일 스킨만 기록한다"
       }
     ]
   }

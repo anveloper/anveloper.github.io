@@ -1,7 +1,7 @@
 import { PageContainer } from "@/components/page-container";
 import { SkillBadge } from "@/components/skill-badge";
 import { TextType } from "@/components/text-type";
-import type { HomeProjectGroup } from "@/lib/featured-projects";
+import type { HomeProjectGroup } from "@/lib/project-groups";
 import { skillCategories } from "@/lib/skill-data";
 import { timeline } from "@/lib/timeline-data";
 import { cn } from "@/lib/utils";
@@ -63,7 +63,7 @@ export const HomeView = ({ groupedProjects }: { groupedProjects: HomeProjectGrou
         <div className="flex items-center gap-4 md:gap-5">
           <div className="relative shrink-0">
             <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden ring-2 ring-primary-sky/20">
-              <Image src="/profile.webp" alt="안성진 프로필" fill sizes="80px" className="object-cover" priority />
+              <Image src="/profile.webp" alt="안성진 프로필" fill sizes="80px" className="object-cover" />
             </div>
             <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 md:w-6 md:h-6 bg-primary-sky rounded-full border-2 border-background flex items-center justify-center">
               <Code className="w-2.5 h-2.5 md:w-3 md:h-3 text-white" aria-hidden />

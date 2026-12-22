@@ -9,7 +9,7 @@ const interests = ["풀스택 개발", "UX 최적화", "클린 아키텍처", "�
 const AboutPage = () => {
   return (
     <PageContainer>
-      <PageHeader title="About" sheetTitle="소개" description="언어로 세상을 표현하는 개발자" />
+      <PageHeader title="About" koTitle="소개" description="언어로 세상을 표현하는 개발자" />
 
       <div>
         {/* 자기소개 */}
