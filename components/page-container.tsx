@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 type PageContainerProps = {
   children: React.ReactNode;
   className?: string;
-  /** 홈페이지처럼 전체 화면을 채우는 경우 true */
-  fullHeight?: boolean;
+  /** 작업 타일 스킨의 폭 — wide: 타일·카드 격자, reading: 글 본문. 클래식은 항상 4xl */
+  width?: "default" | "wide" | "reading";
 };
 
-export const PageContainer = ({ children, className, fullHeight = false }: PageContainerProps) => {
+export const PageContainer = ({ children, className, width = "default" }: PageContainerProps) => {
   return (
     <div
       className={cn(
@@ -15,12 +15,13 @@ export const PageContainer = ({ children, className, fullHeight = false }: PageC
         "pt-20 pb-16 px-5",
         // 반응형 패딩
         "sm:px-8 md:px-12 lg:px-16 md:pt-24 md:pb-24",
-        // 높이 설정
-        fullHeight ? "min-h-screen flex flex-col" : "min-h-screen",
+        "min-h-screen",
         className
       )}
     >
-      <div className={cn("w-full max-w-4xl mx-auto", fullHeight && "flex-1 flex flex-col")}>{children}</div>
+      <div data-width={width} className="page-inner w-full max-w-4xl mx-auto">
+        {children}
+      </div>
     </div>
   );
 };

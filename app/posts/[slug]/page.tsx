@@ -1,4 +1,4 @@
-import { getAllPosts, getPostBySlug } from "@/_posts";
+import { firstImage, getAllPosts, getPostBySlug, POSTS_PER_PAGE } from "@/_posts";
 import { PostItems } from "@/app/posts/post-items";
 import { GiscusComments } from "@/components/giscus-comments";
 import { PageContainer } from "@/components/page-container";
@@ -8,7 +8,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import { Badge } from "@/components/ui/badge";
 import { mdxComponents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
-import { extractToc } from "@/lib/toc";
+import { extractToc, stripTitle } from "@/lib/toc";
 import { NotFoundView } from "@/components/not-found-view";
 import { PostNavigation } from "@/components/post-navigation";
 import { RecentPosts } from "@/components/recent-posts";
@@ -17,17 +17,9 @@ import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 
-const PAGE_SIZE = 10;
-
-// 본문 첫 줄의 `# 제목` 은 헤더 h1 과 겹친다 (h1 중복)
-const stripTitle = (content: string) => content.replace(/^\s*# [^\n]*\n/, "");
-
-// 첫 섹션 이미지를 공유 카드로, 없으면 사이트 기본 OG
-const firstImage = (content: string) => content.match(/\/images\/posts\/[^\s)"']+\.webp/)?.[0] ?? "/og.png";
-
 export async function generateStaticParams() {
   const posts = await getAllPosts();
-  const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
   return [
     ...posts.map((p) => ({ slug: p.slug })),
     ...Array.from({ length: totalPages - 1 }, (_, i) => ({ slug: String(i + 2) })),
@@ -45,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
 
   const { title, description, tags } = post.frontmatter;
-  const image = firstImage(post.content);
+  const image = firstImage(post.content) ?? "/og.png";
 
   return {
     title,
@@ -73,7 +65,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (/^\d+$/.test(slug)) {
     const page = Number(slug);
     const posts = await getAllPosts();
-    const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+    const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 
     if (page < 2 || page > totalPages) {
       return (
@@ -87,11 +79,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       );
     }
 
-    const paged = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    const paged = posts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
 
     return (
-      <PageContainer>
-        <PageHeader title="Posts" sheetTitle="글" description="기술 블로그 포스트" />
+      <PageContainer width="wide">
+        <PageHeader title="Posts" koTitle="글" description="기술 블로그 포스트" />
 
         <PostItems posts={paged} />
         <Pagination currentPage={page} totalPages={totalPages} basePath="/posts" />
@@ -121,13 +113,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     headline: post.frontmatter.title,
     description: post.frontmatter.description,
     datePublished: post.frontmatter.date,
-    image: `https://anveloper.dev${firstImage(post.content)}`,
+    image: `https://anveloper.dev${firstImage(post.content) ?? "/og.png"}`,
     url: `https://anveloper.dev/posts/${slug}/`,
     author: { "@type": "Person", name: "안성진", url: "https://anveloper.dev/" },
   };
 
   return (
-    <PageContainer>
+    <PageContainer width="reading">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

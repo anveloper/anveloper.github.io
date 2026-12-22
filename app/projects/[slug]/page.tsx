@@ -2,10 +2,13 @@ import { getAllProjects, getProjectBySlug } from "@/_projects";
 import { NotFoundView } from "@/components/not-found-view";
 import { PageContainer } from "@/components/page-container";
 import { TechBadge } from "@/components/skill-badge";
+import { Skin } from "@/components/skin";
+import { TileArt } from "@/components/tiles/tile-art";
 import { TableOfContents } from "@/components/table-of-contents";
 import { mdxComponents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
-import { extractToc } from "@/lib/toc";
+import { toProjectTile } from "@/lib/project-tiles";
+import { extractToc, stripTitle } from "@/lib/toc";
 import { PostNavigation } from "@/components/post-navigation";
 import { ArrowLeft, ExternalLink, FolderKanban } from "lucide-react";
 import type { Metadata } from "next";
@@ -63,10 +66,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     );
   }
 
-  const tocItems = extractToc(project.content);
+  const content = stripTitle(project.content);
+  const tocItems = extractToc(content);
+  const tile = toProjectTile(project);
 
   return (
-    <PageContainer>
+    <PageContainer width="reading">
       <TableOfContents items={tocItems} />
       <Link
         href="/projects"
@@ -76,17 +81,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <span>프로젝트 목록으로 돌아가기</span>
       </Link>
 
-      {project.thumbnail && (
-        <div className="relative w-full aspect-1200/630 mb-8 rounded-lg overflow-hidden border border-border">
-          <Image
-            src={project.thumbnail}
-            alt={project.frontmatter.title as string}
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-      )}
+      <Skin
+        tiles={
+          tile.image && (
+            <div
+              style={{ backgroundColor: tile.color }}
+              className={`flex aspect-[16/10] mb-9 overflow-hidden rounded-2xl ${tile.fit === "screen" ? "pt-[6%]" : ""}`}
+            >
+              <TileArt tile={tile} eager className="flex-1" />
+            </div>
+          )
+        }
+        classic={
+          project.thumbnail && (
+            <div className="relative w-full aspect-1200/630 mb-8 rounded-lg overflow-hidden border border-border">
+              <Image src={project.thumbnail} alt={project.frontmatter.title as string} fill className="object-cover" />
+            </div>
+          )
+        }
+      />
 
       <header className="border-b border-border pb-6 mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">{project.frontmatter.title}</h1>
@@ -155,7 +168,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </header>
 
       <article className="prose prose-neutral dark:prose-invert max-w-none">
-        <MDXRemote source={project.content} components={mdxComponents} options={mdxOptions} />
+        <MDXRemote source={content} components={mdxComponents} options={mdxOptions} />
       </article>
 
       {(() => {
