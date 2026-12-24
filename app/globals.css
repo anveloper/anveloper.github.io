@@ -577,8 +577,8 @@ html {
   color: var(--shiki-dark);
 }
 
-/* ══ 작업 타일 스킨 (기본) ══
-   클래식 4개 테마(light/dark/korean/terminal) 클래스가 없으면 작업 타일 스킨이다.
+/* ══ 기본 스킨 ══
+   클래식 4개 테마(light/dark/korean/terminal) 클래스가 없으면 기본 스킨이다.
    JS 가 꺼져 있어도 클래스가 없으므로 기본 스킨으로 보인다. */
 :is(.light, .dark, .korean, .terminal) .skin-tiles,
 :root:not(:is(.light, .dark, .korean, .terminal)) .skin-classic {
@@ -655,5 +655,117 @@ html {
     font-size: 1.25rem;
     line-height: 1.45;
     letter-spacing: -0.015em;
+  }
+}
+
+/* ── 선으로 그리는 연출 ──
+   움직임은 스크립트가 켜져 있고 동작 줄이기가 꺼진 경우에만. 그 외에는 모두 펼쳐진 정적 화면이다. */
+.tone-deep {
+  --background: #07261d;
+  --foreground: #f1f7f4;
+  --muted-foreground: #a9c4b8;
+  --border: #2b5344;
+  --primary-sky: #8fe0b6;
+}
+
+.scan-art {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+}
+
+.scan-step {
+  padding-block: 2.5rem;
+}
+
+.scan-step:last-child {
+  padding-bottom: 12rem;
+}
+
+.scan-panel {
+  position: relative;
+  /* 아래 여백은 다음 패널의 줄무늬가 이미지를 덮지 않을 만큼 */
+  padding: 6rem 1.25rem 9rem;
+}
+
+.scan-panel :focus-visible {
+  outline-color: currentcolor;
+}
+
+@media (min-width: 720px) {
+  .scan-panel {
+    padding-inline: 3rem;
+  }
+}
+
+/* 눈금 — 채워진 만큼이 몇 번째 프로젝트인지 보여 준다 */
+.scan-gauge {
+  --fill: calc((var(--from) + var(--p, 1) * var(--step)) * 100%);
+  height: 1.1rem;
+  background: linear-gradient(
+    to right,
+    currentcolor var(--fill),
+    color-mix(in srgb, currentcolor 28%, transparent) var(--fill)
+  );
+  mask-image: repeating-linear-gradient(to right, #000 0 2px, transparent 2px 8px);
+}
+
+.scan-wordmark {
+  --pitch: max(4px, 0.032em);
+  font-size: min(17.5vw, 17rem);
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0 calc(var(--pitch) * (0.4 + var(--p, 1) * 0.25)),
+    transparent 0 var(--pitch)
+  );
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .scan-art {
+    position: sticky;
+    display: block;
+    top: 0;
+    margin-bottom: -100svh;
+  }
+
+  .scan-step {
+    display: flex;
+    min-height: 100svh;
+    align-items: flex-end;
+    padding-block: 0 16svh;
+    opacity: var(--p, 1);
+  }
+
+  .scan-step:last-child {
+    padding-bottom: 16svh;
+  }
+
+  .scan-blinds {
+    mask-image: repeating-linear-gradient(to bottom, #000 0 calc(var(--p, 1) * 20px), transparent 0 20px);
+  }
+
+  @media (min-width: 976px) {
+    .scan-step,
+    .scan-step:last-child {
+      align-items: center;
+      padding-block: 4rem 0;
+    }
+    .scan-step > div {
+      max-width: 13em;
+    }
+  }
+
+  /* 화면이 낮으면 내용이 잘리므로 고정하지 않는다 */
+  @media (min-height: 600px) {
+    .scan-panel {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-block: 4rem 0;
+    }
   }
 }

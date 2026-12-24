@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer";
 import GoogleAnalytics from "@/components/google-analytics";
 import { NavBar } from "@/components/nav-bar";
 import { Skin } from "@/components/skin";
+import { ScrollMotion } from "@/components/tiles/scroll-motion";
 import { TilesFooter } from "@/components/tiles/tiles-footer";
 import { TilesNav } from "@/components/tiles/tiles-nav";
 
@@ -49,7 +50,7 @@ const themeInitScript = `
       var valid = ['light', 'dark', 'korean', 'terminal'];
       var root = document.documentElement;
       root.classList.remove('light', 'dark', 'korean', 'terminal');
-      // 저장된 클래식 테마가 없으면 클래스 없이 둔다 = 작업 타일 기본 스킨
+      // 저장된 클래식 테마가 없으면 클래스 없이 둔다 = 기본 스킨
       if (valid.indexOf(theme) !== -1) {
         root.classList.add(theme);
       }
@@ -85,6 +86,7 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
           {children}
         </main>
         <Skin tiles={<TilesFooter />} classic={<Footer />} />
+        <ScrollMotion />
         <FaviconSwitcher />
       </body>
     </html>

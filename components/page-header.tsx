@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 type PageHeaderProps = {
   title: string;
-  /** 작업 타일 스킨에서 쓰는 한글 제목 (없으면 title) */
+  /** 기본 스킨에서 쓰는 한글 제목 (없으면 title) */
   koTitle?: string;
   description?: string;
   /** 헤더 우측에 배치할 액션 영역 (필터 버튼 등) */
