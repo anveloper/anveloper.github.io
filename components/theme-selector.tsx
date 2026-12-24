@@ -18,9 +18,9 @@ type ThemeOption = {
 const themeOptions: ThemeOption[] = [
   {
     value: "tiles",
-    label: "작업 타일",
+    label: "기본",
     icon: LayoutGrid,
-    className: "bg-white text-[#17211d] border border-[#17211d]/25 hover:bg-[#eef1ef]",
+    className: "bg-[#07261d] text-[#8fe0b6] border border-[#8fe0b6]/25 hover:bg-[#0d3a2d]",
   },
   {
     value: "light",

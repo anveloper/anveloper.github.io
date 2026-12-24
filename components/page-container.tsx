@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 type PageContainerProps = {
   children: React.ReactNode;
   className?: string;
-  /** 작업 타일 스킨의 폭 — wide: 타일·카드 격자, reading: 글 본문. 클래식은 항상 4xl */
+  /** 기본 스킨의 폭 — wide: 타일·카드 격자, reading: 글 본문. 클래식은 항상 4xl */
   width?: "default" | "wide" | "reading";
 };
 

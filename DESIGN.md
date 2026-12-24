@@ -1,6 +1,6 @@
 ---
 name: anveloper.dev
-description: 웹 개발자 안성진의 포트폴리오·기술 블로그 — 작업 타일 스킨
+description: 웹 개발자 안성진의 포트폴리오·기술 블로그 — 기본 스킨
 colors:
   background: "#ffffff"
   ink: "#17211d"
@@ -8,6 +8,8 @@ colors:
   wash: "#eef1ef"
   border: "#d9dfdc"
   link-green: "#0d5c43"
+  deep: "#07261d"
+  scanline: "#8fe0b6"
 typography:
   headline:
     fontFamily: "Pretendard Variable, sans-serif"
@@ -38,16 +40,17 @@ rounded:
 
 # Design System: anveloper.dev
 
-<!-- 마지막 확인 2026-12-22. 작업 타일 스킨(기본)만 기록한다. 클래식 스킨(light/dark/korean/terminal)은 이전 디자인의 보관본이라 이 규칙을 따르지 않는다. -->
+<!-- 마지막 확인 2026-12-24. 기본 스킨만 기록한다. 클래식 스킨(light/dark/korean/terminal)은 이전 디자인의 보관본이라 이 규칙을 따르지 않는다. -->
 
 ## Overview
 
-흰 바탕에 작업물만 색을 가진다. 프로젝트마다 고유한 색의 큰 타일이 실제 화면을 담고, 나머지(글, 이력, 본문)는 조용하다. 인상은 색과 이미지에서 나오고 글자 크기에서 나오지 않는다.
+가로선이 주제다. 홈에서는 흐르던 선이 스크롤에 따라 행성, 조준경, `</>`, AN으로 바뀌며 이력을 이야기하고, 이어서 프로젝트가 한 화면씩 자기 색으로 덮인다. 헤더와 푸터는 모든 페이지에서 짙은 초록이고, 글과 목록은 흰 바탕에서 조용히 읽힌다.
 
 ## Colors
 
 - 사이트 자체의 색은 흰색, 잉크, 옅은 회녹색(wash)뿐이다. 링크와 포커스만 초록(#0d5c43)이며 글 삽화의 초록과 맞춘다.
-- 타일 색은 프로젝트의 `tile.color`가 정한다. 그 위의 글자색은 흰색과 잉크 중 대비가 큰 쪽을 코드가 고른다 (`lib/project-tiles.ts`).
+- 짙은 초록(`.tone-deep`)은 헤더, 홈 첫 구간, 푸터에만 쓴다. 그 안에서는 색 변수가 통째로 바뀐다.
+- 패널·타일 색은 프로젝트의 `tile.color`가 정한다. 그 위의 글자색은 흰색과 잉크 중 대비가 큰 쪽을 코드가 고른다 (`lib/project-tiles.ts`).
 
 ## Typography
 
@@ -65,7 +68,9 @@ rounded:
 
 ## Components
 
-- **홈 타일** (`feature-tiles`): 3열에서 넓음·좁음 / 좁음·넓음이 번갈아 놓인다. 홀수 개면 마지막 타일이 한 줄을 채워, 몇 개든 빈칸이 없다. 최신순 6개까지.
+- **선 그림 이력** (`scanline-story`, `lib/scanlines.ts`): 문장과 그림은 `lib/timeline-data.ts`의 `story`가 정한다. 새 모양은 `shapes`에 "이 점이 칠해지는가" 함수를 하나 더하면 된다. 선은 스크롤이 밀고, 멈추면 몇 초 안에 선다.
+- **프로젝트 패널** (`project-panels`): 최신순 6개까지. 한 화면에 고정되고 다음 패널이 줄무늬 가장자리(`stripe-edge`)로 덮는다. 눈금은 몇 번째인지 보여 준다. 화면 높이가 600px보다 낮으면 고정하지 않는다.
+- **블라인드** (`.scan-blinds`, `scroll-motion`): `data-progress` 요소에 진입 정도가 `--p`로 들어가고, 이미지가 가로줄로 열린다.
 - **프로젝트 목록** (`project-groups`): 분류별로 같은 크기의 타일. 개수가 늘면 줄만 늘어난다. 위쪽 분류 링크로 바로 이동한다.
 - **그림 면** (`tile-art`): `screen`(화면 캡처, 왼쪽 위 기준), `cover`(꽉 채움), `contain`(로고·캐릭터).
 - **글 격자** (`post-grid`): 본문의 첫 이미지를 썸네일로 쓴다.
@@ -76,4 +81,6 @@ rounded:
 - **Do** 새 페이지 제목은 `PageHeader`의 `koTitle`(한글)로 적는다.
 - **Don't** 큰 글자로 인상을 내지 않는다.
 - **Don't** 그림자나 그라데이션 장식, 제목 위 대문자 라벨을 쓰지 않는다.
-- **Don't** 타일 색을 타일 밖(본문, 버튼)에 쓰지 않는다.
+- **Do** 움직임은 `scripting: enabled`이고 `prefers-reduced-motion`이 꺼진 경우에만 켠다. 그 외에는 모두 펼친 정적 화면이다.
+- **Don't** 글 본문에 스크롤 연출을 넣지 않는다.
+- **Don't** 타일 색을 패널·타일 밖(본문, 버튼)에 쓰지 않는다.

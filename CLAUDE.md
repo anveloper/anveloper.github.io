@@ -51,14 +51,14 @@ components/          # 재사용 컴포넌트
 ├── header-logo.tsx  # 로고 텍스트 애니메이션
 ├── nav-bar.tsx      # 네비게이션 헤더
 ├── footer.tsx       # 푸터
-├── tiles/           # 작업 타일 스킨 (헤더·푸터·타일·프로젝트 묶음·글 격자·홈)
-├── skin.tsx         # 작업 타일/클래식 스킨을 둘 다 렌더하고 CSS로 하나만 표시
+├── tiles/           # 기본 스킨 (헤더·푸터·선 그림 이력·프로젝트 패널·프로젝트 묶음·글 격자·홈)
+├── skin.tsx         # 기본/클래식 스킨을 둘 다 렌더하고 CSS로 하나만 표시
 ├── page-container.tsx # 페이지 컨테이너
 ├── pagination.tsx   # 공용 페이지네이션 (Server Component)
 ├── post-navigation.tsx # 이전/다음 포스트 네비게이션
 ├── recent-posts.tsx # 최근 글 목록 (상세 페이지 하단)
 ├── not-found-view.tsx # 콘텐츠 미존재 뷰
-├── theme-selector.tsx # 스킨 선택 (작업 타일 + 클래식 4테마)
+├── theme-selector.tsx # 스킨 선택 (기본 + 클래식 4테마)
 ├── table-of-contents.tsx # 플로팅 목차 (xl 이상)
 ├── mermaid.tsx      # Mermaid 다이어그램 렌더러
 ├── skill-badge.tsx  # shields.io 기술 뱃지
@@ -75,6 +75,7 @@ lib/                 # 유틸리티 함수
 ├── mdx-options.ts   # MDX 플러그인 설정
 ├── mdx-components.ts # MDX 렌더링 컴포넌트
 ├── toc.ts           # 목차 추출 유틸리티
+├── scanlines.ts     # 가로선 그림(모양 정의·보간)
 └── skill-data.ts    # shields.io 뱃지 데이터
 _posts/              # 블로그 MDX 파일
 _projects/           # 프로젝트 MDX 파일
@@ -104,7 +105,7 @@ docs/                # 프로젝트 문서
 - Tailwind CSS 유틸리티 클래스 우선
 - 복잡한 스타일: CVA 패턴 사용
 - 클래스 병합: `cn()` 유틸리티 함수 사용 (`lib/utils.ts`)
-- 스킨: 작업 타일(기본, html 에 테마 클래스 없음) + 클래식 4테마(light/dark/korean/terminal 클래스). 디자인 규칙은 `DESIGN.md`, 제품 정보는 `PRODUCT.md`
+- 스킨: 기본(선 그림, html 에 테마 클래스 없음) + 클래식 4테마(light/dark/korean/terminal 클래스). 디자인 규칙은 `DESIGN.md`, 제품 정보는 `PRODUCT.md`
 - 새 페이지 제목은 `PageHeader` 의 `koTitle`(한글)로 적는다
 
 ### 파일/폴더 명명
@@ -267,12 +268,12 @@ pnpm 설정은 `package.json`의 `pnpm` 필드가 아니라 **`pnpm-workspace.ya
 2. `_projects/` - 프로젝트 설명
 3. Frontmatter 필수: `title`, `date`
    - 프로젝트는 `category`(company/side/ssafy, 그 외는 "기타")와 `summary`(목록용 짧은 설명)도 적는다
-   - 홈 타일에 올릴 프로젝트는 `tile`을 적는다. 최신순 6개가 홈에 보이고, 나머지는 `/projects`에서 보인다. 값이 틀리면 빌드가 멈춘다
+   - 홈 패널에 올릴 프로젝트는 `tile`을 적는다. 최신순 6개가 홈에 보이고, 나머지는 `/projects`에서 보인다. 값이 틀리면 빌드가 멈춘다
 
      ```yaml
      tile:
        image: "screen.webp" # public/images/projects/{slug}/ 안의 파일
-       color: "#1f49e0" # 타일 바탕. 글자색은 대비를 계산해 자동으로 정한다
+       color: "#1f49e0" # 패널 바탕. 글자색은 대비를 계산해 자동으로 정한다
        fit: "screen" # screen(화면 캡처) | cover(꽉 채움) | contain(로고)
      ```
 
@@ -296,7 +297,7 @@ pnpm 설정은 `package.json`의 `pnpm` 필드가 아니라 **`pnpm-workspace.ya
 ### 리뉴얼 시 고려사항
 
 - 기존 MDX 콘텐츠 구조 유지
-- 작업 타일 기본 스킨과 클래식 스킨(다크/라이트 등) 전환 유지
+- 기본 스킨과 클래식 스킨(다크/라이트 등) 전환 유지
 - 정적 빌드 호환성 유지 (GitHub Pages)
 - 반응형 디자인 필수
 - 접근성 (a11y) 고려

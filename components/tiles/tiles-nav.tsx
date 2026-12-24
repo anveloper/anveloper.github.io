@@ -16,7 +16,7 @@ export const TilesNav = () => {
   const pathname = usePathname();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-16 bg-background px-5 sm:px-8 md:px-12 lg:px-16">
+    <header className="tone-deep fixed inset-x-0 top-0 z-50 h-16 bg-background text-foreground px-5 sm:px-8 md:px-12 lg:px-16">
       <nav
         aria-label="주 네비게이션"
         className="mx-auto flex h-full max-w-[75rem] items-center justify-between gap-2 font-semibold"

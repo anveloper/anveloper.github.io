@@ -11,7 +11,7 @@ type TileArtProps = { tile: ProjectTile; eager?: boolean; className?: string };
 
 /** 타일의 그림 면. 제목이 항상 곁에 있어 이미지는 장식으로 둔다 */
 export const TileArt = ({ tile, eager = false, className }: TileArtProps) => (
-  <div className={cn("relative overflow-hidden", className)}>
+  <div data-progress className={cn("relative overflow-hidden", className)}>
     {tile.image ? (
       <img
         src={tile.image}

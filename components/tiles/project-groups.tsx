@@ -40,7 +40,7 @@ export const ProjectGroups = ({ tiles }: { tiles: ProjectTile[] }) => {
                       style={{ backgroundColor: tile.color }}
                       className={`flex aspect-[16/10] overflow-hidden rounded-xl ${tile.fit === "screen" ? "pt-[6%]" : ""}`}
                     >
-                      <TileArt tile={tile} className="flex-1" />
+                      <TileArt tile={tile} className="scan-blinds flex-1" />
                     </div>
                     <h3 className="mt-4 text-lg leading-snug font-bold underline-offset-4 decoration-2 group-hover:underline">
                       {tile.title}

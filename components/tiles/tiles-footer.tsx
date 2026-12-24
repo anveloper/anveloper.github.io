@@ -7,7 +7,10 @@ const links = [
 ];
 
 export const TilesFooter = () => (
-  <footer className="bg-muted px-5 sm:px-8 md:px-12 lg:px-16">
+  <footer className="tone-deep relative overflow-hidden bg-background px-5 pt-16 text-foreground sm:px-8 md:px-12 md:pt-24 lg:px-16">
+    <p aria-hidden data-progress className="scan-wordmark mx-auto max-w-[75rem] text-primary-sky select-none">
+      anveloper
+    </p>
     <div className="mx-auto flex max-w-[75rem] flex-wrap items-center justify-between gap-x-6 py-6">
       <span className="text-muted-foreground">© {new Date().getFullYear()} 안성진</span>
       <nav aria-label="푸터 링크" className="-mx-3 flex">
