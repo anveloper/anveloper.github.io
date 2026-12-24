@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-/** tiles = 작업 타일 기본 스킨. 나머지 넷은 클래식 스킨의 테마 */
+/** tiles = 기본 스킨. 나머지 넷은 클래식 스킨의 테마 */
 export type Theme = "tiles" | "light" | "dark" | "korean" | "terminal";
 
 const VALID_THEMES: Theme[] = ["tiles", "light", "dark", "korean", "terminal"];

@@ -9,7 +9,7 @@ export const PostGrid = ({ posts, headingLevel: Heading }: PostGridProps) => (
     {posts.map((post) => (
       <li key={post.slug}>
         <Link href={`/posts/${post.slug}`} className="group block">
-          <div className="aspect-[16/10] overflow-hidden rounded-xl bg-muted">
+          <div data-progress className="scan-blinds aspect-[16/10] overflow-hidden rounded-xl bg-muted">
             {post.image && (
               <img src={post.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
             )}

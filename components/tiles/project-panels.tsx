@@ -1,0 +1,39 @@
+import { StripeEdge } from "@/components/tiles/stripe-edge";
+import { TileArt } from "@/components/tiles/tile-art";
+import type { ProjectTile } from "@/lib/project-tiles";
+import Link from "next/link";
+
+/** 홈의 프로젝트 — 한 화면에 하나씩 고정되고 다음 것이 위로 덮는다. 개수는 데이터가 정한다 */
+export const ProjectPanels = ({ tiles }: { tiles: ProjectTile[] }) => (
+  <ul>
+    {tiles.map((tile, i) => (
+      <li key={tile.slug} className="scan-panel" style={{ backgroundColor: tile.color, color: tile.ink }}>
+        <StripeEdge color={tile.color} />
+        <div
+          data-progress
+          className="mx-auto flex h-full max-w-[75rem] flex-col justify-center gap-7 md:gap-10"
+          style={{ "--from": i / tiles.length, "--step": 1 / tiles.length } as React.CSSProperties}
+        >
+          <div aria-hidden className="scan-gauge" />
+          <Link
+            href={`/projects/${tile.slug}`}
+            className="group grid gap-6 outline-offset-8 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14"
+          >
+            <div>
+              <h3 className="text-[1.6rem] leading-snug font-bold tracking-tight md:text-[2.1rem]">{tile.title}</h3>
+              <p className="mt-2 max-w-[27em] md:mt-3 md:text-lg">{tile.summary}</p>
+              <p className="mt-3 hidden md:block">
+                <span className="block tabular-nums">{tile.period}</span>
+                {tile.role}
+              </p>
+              <span className="mt-4 inline-block font-semibold underline decoration-2 underline-offset-4 group-hover:decoration-4 md:mt-6">
+                프로젝트 보기
+              </span>
+            </div>
+            <TileArt tile={tile} className="scan-blinds aspect-[16/10] rounded-xl" />
+          </Link>
+        </div>
+      </li>
+    ))}
+  </ul>
+);
