@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/3gmv1d3j5kow-.css","style"]
+:HL["/_next/static/chunks/0iaj2_zxfv--e.css","style"]
 :HL["/fonts/PretendardVariable-subset.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"education","h":64,"c":"$Q2"}]]
-0:{"b":"0YlkDp8xRMr-YQDqGkr74","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"TTf1jWPlB6wjx67ZHdKpB","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
