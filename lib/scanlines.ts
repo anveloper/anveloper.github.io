@@ -2,7 +2,7 @@
  * 가로선만으로 그리는 그림. 줄마다 선 조각 수(SLOTS)가 같아서,
  * 조각의 시작·끝만 옮기면 어떤 모양에서 어떤 모양으로도 이어진다.
  */
-export const ROWS = 46;
+export const ROWS = 52;
 export const TONES = 3;
 const SLOTS = 5;
 const SAMPLES = 240;
@@ -27,12 +27,13 @@ const stroke =
 // 좌표는 -1 ~ 1, y 는 아래로 커진다
 const shapes = {
   planet: (x, y) => {
-    const [u, v] = [x * 0.94 - y * 0.34, x * 0.34 + y * 0.94];
-    const orbit = Math.hypot(u, v / 0.3);
-    const body = Math.hypot(x, y) < 0.6;
-    if (orbit > 0.8 && orbit < 1) return v > 0 || !body;
+    const [u, v] = [x * 0.98 - y * 0.2, x * 0.2 + y * 0.98];
+    const orbit = Math.hypot(u, v / 0.26);
+    const front = v > 0;
+    const body = Math.hypot(x, y) < 0.56;
+    if (orbit > 0.8 && orbit < 1) return true;
     // 앞쪽 고리와 행성 사이를 비워 겹침이 읽히게 한다
-    return body && !(v > 0 && orbit > 0.64 && orbit < 1.16);
+    return body && !(front && orbit > 0.66 && orbit < 1.18);
   },
   scope: (x, y) => {
     const d = Math.hypot(x, y);
