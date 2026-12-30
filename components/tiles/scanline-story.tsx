@@ -29,6 +29,7 @@ export const ScanlineStory = ({ steps, children }: { steps: StoryStep[]; childre
     let lastScroll = scrollY;
     let lastTime = performance.now();
     let drawn = "";
+    let stage = -1;
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -44,7 +45,10 @@ export const ScanlineStory = ({ steps, children }: { steps: StoryStep[]; childre
       const { clientWidth: width, clientHeight: height } = svg;
       const tops = items.map((el) => el.getBoundingClientRect().top / height);
       const enter = tops.map((top) => clamp((0.95 - top) / 0.6));
-      const stage = enter.reduce((sum, n) => sum + n, 0);
+      const target = enter.reduce((sum, n) => sum + n, 0);
+      // 스크롤은 섹션마다 빠르게 붙으므로, 그림은 뒤따라가며 바뀌는 과정을 보여 준다
+      if (stage < 0 || Math.abs(target - stage) < 0.001) stage = target;
+      else stage += (target - stage) * (1 - Math.exp(-dt * 4.5));
 
       const key = `${width},${height},${stage.toFixed(4)},${tops.at(-1)?.toFixed(3)},${stage < 1 ? phase.toFixed(4) : ""}`;
       if (key === drawn || !width) return;
