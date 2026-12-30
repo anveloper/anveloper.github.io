@@ -1,7 +1,6 @@
 import { type PostCard, PostGrid } from "@/components/tiles/post-grid";
 import { ProjectPanels } from "@/components/tiles/project-panels";
 import { ScanlineStory } from "@/components/tiles/scanline-story";
-import { StripeEdge } from "@/components/tiles/stripe-edge";
 import type { ProjectTile } from "@/lib/project-tiles";
 import { skillCategories } from "@/lib/skill-data";
 import { storySteps, timeline } from "@/lib/timeline-data";
@@ -45,8 +44,7 @@ export const TilesHome = ({ tiles, projectCount, posts, postCount }: TilesHomePr
       <ProjectPanels tiles={tiles} />
     </section>
 
-    <div className="relative bg-background px-5 pt-14 pb-24 sm:px-8 md:px-12 md:pt-20 lg:px-16">
-      <StripeEdge color="var(--background)" />
+    <div className="scan-rest relative bg-background px-5 pt-14 pb-24 sm:px-8 md:px-12 md:pt-20 lg:px-16">
       <div className="mx-auto max-w-[75rem]">
         <MoreLink href="/projects">프로젝트 {projectCount}개 모두 보기</MoreLink>
 
