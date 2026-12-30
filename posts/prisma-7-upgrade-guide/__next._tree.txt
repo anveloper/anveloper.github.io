@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/3vp-o_5b0gjhy.css","style"]
+:HL["/_next/static/chunks/39m3-9sovv7it.css","style"]
 :HL["/fonts/PretendardVariable-subset.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"prisma-7-upgrade-guide","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"posts","h":64,"c":"$Q2"}]]
-0:{"b":"d-Hl1WlAXgm_So-T75_ap","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"AXcQZbVNT7ktV7HZYIUm6","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
