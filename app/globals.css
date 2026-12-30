@@ -658,6 +658,13 @@ html {
   }
 }
 
+/* 숫자로 등록해야 transition 이 걸린다 */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* ── 선으로 그리는 연출 ──
    움직임은 스크립트가 켜져 있고 동작 줄이기가 꺼진 경우에만. 그 외에는 모두 펼쳐진 정적 화면이다. */
 .tone-deep {
@@ -686,6 +693,11 @@ html {
 .scan-panel {
   --inset: 0.75rem;
   padding: 0 var(--inset) var(--inset);
+}
+
+.scan-stripes,
+.scan-stop {
+  display: none;
 }
 
 .scan-card {
@@ -774,7 +786,7 @@ html {
     }
     .scan-intro,
     .scan-step,
-    .scan-panel,
+    .scan-stop,
     .scan-rest {
       scroll-snap-align: start;
     }
@@ -784,12 +796,44 @@ html {
     html:has(.scan-story) .skin-tiles footer {
       scroll-snap-align: end;
     }
+    .scan-stop {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 100svh;
+      pointer-events: none;
+    }
     .scan-panel {
+      position: sticky;
+      top: 0;
       height: 100svh;
       padding-top: 4rem;
     }
     .scan-card {
+      position: relative;
       padding-block: 0;
+      transform: scale(calc(1 - var(--out, 0) * 0.08));
+      /* 올라오기 전에 미리 그려 둔다 */
+      will-change: transform;
+    }
+    /* 카드 위 여백(헤더 높이)부터 줄무늬가 솟는다. 멈춘 상태에서는 높이가 0 이다 */
+    .scan-stripes {
+      display: block;
+      position: absolute;
+      inset: auto var(--inset) calc(100% - 4rem - 1.25rem);
+      width: calc(100% - var(--inset) * 2);
+      pointer-events: none;
+      transform-origin: bottom;
+      transform: scaleY(min(1, var(--in, 0) * 5, (1 - var(--in, 0)) * 5));
+    }
+    /* 도착한 뒤 시간을 들여 열린다. 스크롤에 묶으면 맞춰 멈추는 사이에 다 지나간다 */
+    .scan-panel [data-progress] {
+      --p: 0 !important;
+      transition: --p 0.2s;
+    }
+    .scan-panel[data-arrived] [data-progress] {
+      --p: 1 !important;
+      transition: --p 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 }
