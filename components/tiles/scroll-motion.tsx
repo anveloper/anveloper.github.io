@@ -22,25 +22,13 @@ export const ScrollMotion = () => {
       frame ||= requestAnimationFrame(update);
     };
 
-    // 고정된 패널은 다른 패널 뒤에 있어도 화면 안으로 계산돼, 탭으로 이동하면 직접 그 자리로 옮겨야 한다
-    const reveal = (e: FocusEvent) => {
-      const target = e.target as HTMLElement;
-      const panel = target.closest<HTMLElement>(".scan-panel");
-      const list = panel?.parentElement;
-      if (!panel || !list || !target.matches(":focus-visible") || getComputedStyle(panel).position !== "sticky") return;
-      const index = [...list.children].indexOf(panel);
-      scrollTo({ top: list.getBoundingClientRect().top + scrollY + index * panel.offsetHeight });
-    };
-
     schedule();
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
-    document.addEventListener("focusin", reveal);
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
-      document.removeEventListener("focusin", reveal);
     };
   }, []);
 
